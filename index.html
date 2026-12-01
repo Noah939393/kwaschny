@@ -3,507 +3,1721 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kwaschny BV | Kleurrijke Voetbal Innovatie</title>
-    <!-- Tailwind CSS CDN -->
+    <title>Vitaal &amp; Helder — Duurzame Gezondheid Zonder Hypes</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Font: Inter -->
+    <!-- Google Fonts: Lora & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Lora', 'serif'],
                     },
-                    boxShadow: {
-                        'pill': '0 10px 30px -5px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.05)',
+                    colors: {
+                        forest: {
+                            800: '#24523E',
+                            900: '#1B4332',
+                            950: '#122E22',
+                        },
+                        sage: {
+                            50: '#F2FAF5',
+                            100: '#D8F3DC',
+                            200: '#B7E4C7',
+                            500: '#52B788',
+                            600: '#40916C',
+                        },
+                        cream: {
+                            50: '#FAF9F6',
+                            100: '#F3F1EC',
+                            200: '#E5E1D8',
+                        },
+                        terracotta: {
+                            100: '#FCECE8',
+                            500: '#E07A5F',
+                            600: '#C9654B',
+                        },
+                        ink: {
+                            700: '#4A5550',
+                            800: '#2D3833',
+                            900: '#1C2420',
+                        }
                     }
                 }
             }
         }
     </script>
+
+    <style>
+        body {
+            background-color: #FAF9F6;
+            color: #1C2420;
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+        }
+
+        h1, h2, .font-editorial {
+            font-family: 'Lora', serif;
+            letter-spacing: -0.015em;
+        }
+
+        /* Custom Range Slider Styling */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 8px;
+            border-radius: 999px;
+            background: #D8F3DC;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -6px;
+            background-color: #1B4332;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            border: 3px solid #FAF9F6;
+            box-shadow: 0 2px 6px rgba(27, 67, 50, 0.25);
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+            background-color: #E07A5F;
+        }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-reveal {
+            animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .water-glass-fill {
+            transition: height 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+    </style>
 </head>
-<body class="font-sans antialiased bg-white text-slate-900 overflow-x-hidden selection:bg-sky-500 selection:text-white">
+<body class="antialiased selection:bg-sage-100 selection:text-forest-900 overflow-x-hidden">
 
-    <!-- Toast meldingen container (vervangt alert) -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
-
-    <!-- =====================================================================
-         HERO SECTIE (Helderblauwe lucht, zwevende pil-navbar & echt stadion)
-         ===================================================================== -->
-    <div class="relative min-h-screen flex flex-col justify-between bg-[#1464B8] overflow-hidden">
-        
-        <!-- Realistische Voetbalstadion Achtergrondfoto met natuurlijke lucht-overgang -->
-        <div aria-hidden="true" class="absolute inset-0 z-0">
-            <img
-                src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=2000&q=85"
-                alt="Zonovergoten voetbalstadion met groen grasveld en helderblauwe lucht"
-                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=2000&q=85';"
-                class="w-full h-full object-cover object-bottom scale-[1.01]"
-            >
-            <!-- Lucht- en contrastverloop zodat de bovenkant helderblauw blijft en de witte tekst haarscherp leesbaar is -->
-            <div class="absolute inset-0 bg-gradient-to-b from-[#1159A8]/95 via-[#1E78D1]/82 via-52% to-transparent"></div>
-            <!-- Subtiele zonnegloed & onderkant overgang naar de pagina -->
-            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_24%,rgba(255,255,255,0.18),transparent_60%)]"></div>
-            <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/35 to-transparent"></div>
-        </div>
-
-        <!-- Zwevende Pil-Navigatiebalk -->
-        <header class="relative z-40 w-full px-4 sm:px-6 pt-5 sm:pt-7">
-            <div class="max-w-5xl mx-auto bg-white/95 backdrop-blur-md rounded-full px-4 sm:px-6 py-2.5 shadow-pill border border-white/80 flex items-center justify-between gap-4">
-                
-                <!-- Logo links met Voetbal-icoon -->
-                <a href="index.html" class="flex items-center gap-2.5 pl-1 group focus:outline-none">
-                    <div class="w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center text-white group-hover:scale-105 transition-transform">
-                        <!-- Voetbal SVG icoon -->
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <circle cx="12" cy="12" r="10"/>
-                            <polygon points="12 7 16.5 10.2 14.8 15.5 9.2 15.5 7.5 10.2 12 7"/>
-                            <line x1="12" y1="2" x2="12" y2="7"/>
-                            <line x1="21.5" y1="9" x2="16.5" y2="10.2"/>
-                            <line x1="18" y1="20" x2="14.8" y2="15.5"/>
-                            <line x1="6" y1="20" x2="9.2" y2="15.5"/>
-                            <line x1="2.5" y1="9" x2="7.5" y2="10.2"/>
-                        </svg>
-                    </div>
-                    <span class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900">
-                        Kwaschny BV
-                    </span>
-                </a>
-
-                <!-- Midden: Navigatie links (Desktop) -->
-                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
-                    <a href="#product" class="hover:text-slate-950 transition-colors">ChromaKick™</a>
-                    <a href="#kleurenlab" class="hover:text-slate-950 transition-colors">Clubkleuren Lab</a>
-                    <a href="#preview" class="hover:text-slate-950 transition-colors">Match App</a>
-                    <a href="#over-ons" class="hover:text-slate-950 transition-colors">Over ons</a>
-                </nav>
-
-                <!-- Rechts: Clubkleur-indicator + Donkere Pil-CTA naar product.html -->
-                <div class="hidden sm:flex items-center gap-4">
-                    <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-600" title="Alle clubkleuren beschikbaar">
-                        <span class="flex -space-x-1">
-                            <span class="w-3 h-3 rounded-full bg-orange-500 ring-1 ring-white"></span>
-                            <span class="w-3 h-3 rounded-full bg-emerald-500 ring-1 ring-white"></span>
-                            <span class="w-3 h-3 rounded-full bg-rose-500 ring-1 ring-white"></span>
-                        </span>
-                        <span>11v11</span>
-                    </div>
-                    <a href="product.html" class="px-5 py-2 rounded-full bg-neutral-900 hover:bg-neutral-800 text-white text-sm font-semibold shadow-sm hover:shadow transition-all duration-200">
-                        Bekijk Product
-                    </a>
+    <!-- 1. Sticky Navigatiebalk -->
+    <header class="sticky top-0 z-50 bg-cream-50/92 backdrop-blur-md border-b border-cream-200/90">
+        <div class="max-w-6xl mx-auto px-5 sm:px-6 py-3.5 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-forest-900 flex items-center justify-center text-cream-50 shadow-xs transition-transform duration-300 group-hover:scale-105">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22c4.97 0 9-4.03 9-9-4.97 0-9 4.03-9 9z"/>
+                        <path d="M12 22c-4.97 0-9-4.03-9-9 4.97 0 9 4.03 9 9z"/>
+                        <path d="M12 13V3"/>
+                        <path d="M8 7l4-4 4 4"/>
+                    </svg>
                 </div>
-
-                <!-- Mobiele Menu Knop -->
-                <div class="flex sm:hidden items-center gap-2">
-                    <a href="product.html" class="px-3.5 py-1.5 rounded-full bg-neutral-900 text-white text-xs font-semibold">
-                        Product
-                    </a>
-                    <button id="mobile-menu-btn" type="button" aria-label="Menu openen" class="p-2 rounded-full text-slate-700 hover:bg-slate-100 focus:outline-none">
-                        <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
-                        </svg>
-                        <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                        </svg>
-                    </button>
+                <div class="flex flex-col">
+                    <span class="font-editorial font-bold text-lg text-forest-900 leading-none">Vitaal &amp; Helder</span>
+                    <span class="text-[11px] text-ink-700 font-medium tracking-wide mt-0.5">Wetenschap &amp; Rust</span>
                 </div>
-            </div>
-
-            <!-- Mobiel Uitklapmenu -->
-            <div id="mobile-menu" class="hidden md:hidden max-w-5xl mx-auto mt-2 bg-white/95 backdrop-blur-md rounded-3xl p-4 shadow-xl border border-white/80 space-y-1">
-                <a href="#product" class="block px-4 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 hover:bg-slate-100">ChromaKick™ Voetbalschoen</a>
-                <a href="#kleurenlab" class="block px-4 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 hover:bg-slate-100">Clubkleuren Lab</a>
-                <a href="#preview" class="block px-4 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 hover:bg-slate-100">Match App</a>
-                <a href="#over-ons" class="block px-4 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 hover:bg-slate-100">Over ons</a>
-                <div class="pt-2">
-                    <a href="product.html" class="block w-full text-center py-3 rounded-full bg-neutral-900 text-white text-sm font-semibold">
-                        Ga naar product.html →
-                    </a>
-                </div>
-            </div>
-        </header>
-
-        <!-- Gecentreerde Hero Content -->
-        <main class="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 text-center pt-10 pb-36 sm:pt-14 sm:pb-52 md:pb-64">
-            
-            <!-- Aankondiging Pil-Badge -->
-            <a href="product.html" class="inline-flex items-center gap-2.5 bg-white/95 hover:bg-white backdrop-blur-md rounded-full pl-1.5 pr-4 py-1.5 shadow-lg mb-7 transition-transform hover:scale-[1.02]">
-                <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-bold tracking-wide">
-                    Nieuw
-                </span>
-                <span class="text-xs sm:text-sm font-medium text-slate-800">
-                    Kwaschny lanceert de ChromaKick™ Pro met ColorShield™ lak
-                </span>
-                <span class="text-slate-400 text-sm font-semibold" aria-hidden="true">›</span>
             </a>
 
-            <!-- Grote Witte Koptekst -->
-            <h1 class="text-4xl sm:text-5xl md:text-[62px] font-bold text-white tracking-tight leading-[1.08] drop-shadow-[0_2px_14px_rgba(10,37,78,0.35)]">
-                Jouw clubkleuren,<br>
-                gebouwd voor de wedstrijd
+            <!-- Navigatielinks Desktop -->
+            <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-ink-800">
+                <a href="#pijlers" class="hover:text-sage-600 transition-colors">De 4 Pijlers</a>
+                <a href="#gezondheidscheck" class="hover:text-sage-600 transition-colors">Gezondheidscheck</a>
+                <a href="#calorietracker" class="hover:text-sage-600 transition-colors">Calorietracker</a>
+                <a href="#dagritme" class="hover:text-sage-600 transition-colors">Dagritme</a>
+                <a href="#mythes" class="hover:text-sage-600 transition-colors">Mythes &amp; Feiten</a>
+            </nav>
+
+            <!-- CTA-knop + Mobiel Hamburgermenu -->
+            <div class="flex items-center gap-2.5">
+                <a href="#gezondheidscheck" class="px-4 py-2 rounded-full bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs sm:text-sm font-semibold transition-all shadow-xs">
+                    Start Check
+                </a>
+                <button id="mobile-menu-btn" type="button" aria-label="Menu openen" aria-expanded="false" class="lg:hidden p-2 rounded-xl text-forest-900 hover:bg-sage-100 transition-colors">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobiel Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-cream-50 border-b border-cream-200 px-6 py-4 space-y-2.5">
+            <a href="#pijlers" class="mobile-nav-link block py-1.5 text-sm font-medium text-ink-800 hover:text-forest-900">De 4 Pijlers</a>
+            <a href="#gezondheidscheck" class="mobile-nav-link block py-1.5 text-sm font-medium text-ink-800 hover:text-forest-900">Gezondheidscheck</a>
+            <a href="#calorietracker" class="mobile-nav-link block py-1.5 text-sm font-medium text-ink-800 hover:text-forest-900">Calorietracker</a>
+            <a href="#dagritme" class="mobile-nav-link block py-1.5 text-sm font-medium text-ink-800 hover:text-forest-900">Dagritme</a>
+            <a href="#mythes" class="mobile-nav-link block py-1.5 text-sm font-medium text-ink-800 hover:text-forest-900">Mythes &amp; Feiten</a>
+        </div>
+    </header>
+
+    <!-- 2. Hero-sectie (Zonder foto's) -->
+    <section class="relative pt-14 pb-20 md:pt-24 md:pb-28 px-5 sm:px-6 overflow-hidden">
+        <div class="absolute -top-24 right-[-10%] w-[26rem] h-[26rem] rounded-full bg-sage-100/70 blur-3xl -z-10 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-[-10%] w-96 h-96 rounded-full bg-terracotta-100/60 blur-3xl -z-10 pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sage-100 text-forest-900 text-xs font-semibold tracking-wide mb-6 border border-sage-200">
+                <span class="w-2 h-2 rounded-full bg-terracotta-500"></span>
+                <span>Wetenschappelijk onderbouwd • Zonder hypes of strenge diëten</span>
+            </div>
+
+            <h1 class="font-editorial font-bold text-3xl sm:text-5xl md:text-[3.45rem] text-forest-900 leading-[1.14] max-w-3xl mx-auto mb-6">
+                Duurzame gezondheid begint bij rust, ritme en helderheid.
             </h1>
 
-            <!-- Subtitel -->
-            <p class="mt-5 text-base sm:text-lg text-white/95 max-w-xl mx-auto font-normal leading-relaxed drop-shadow-[0_1px_8px_rgba(10,37,78,0.35)]">
-                Kwaschny BV combineert slijtvaste, kleurechte sportcoatings met slimme velddata. Ontdek de <strong class="font-semibold text-white">ChromaKick™ Pro</strong> voetbalschoen in de exacte kleuren van jouw club.
+            <p class="text-base sm:text-lg md:text-xl text-ink-700 max-w-2xl mx-auto leading-relaxed mb-10">
+                Geen tegenstrijdige rages of onhaalbare regimes. Ontdek wat jouw lichaam en geest volgens betrouwbare inzichten werkelijk nodig hebben om elke dag energiek en veerkrachtig te zijn.
             </p>
 
-            <!-- Witte Pil-Knop naar product.html -->
-            <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-                <a href="product.html" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-white text-slate-900 text-sm sm:text-base font-semibold shadow-xl hover:bg-slate-50 hover:scale-[1.03] transition-all duration-200">
-                    <span>Bekijk de ChromaKick™ Pro</span>
-                    <svg class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            <!-- Twee CTA-knoppen -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-16">
+                <a href="#gezondheidscheck" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-forest-900 hover:bg-forest-800 text-cream-50 font-semibold text-sm sm:text-base transition-all shadow-xs flex items-center justify-center gap-2">
+                    <span>Doe de Gezondheidscheck</span>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
                     </svg>
                 </a>
-            </div>
-        </main>
-
-        <!-- Subtiele Stadion-info onderin de foto -->
-        <div class="relative z-20 max-w-6xl mx-auto w-full px-4 sm:px-6 pb-5 flex flex-wrap items-center justify-between gap-2 text-xs text-white/90 font-medium">
-            <div class="inline-flex items-center gap-2 bg-black/35 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
-                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                <span>Getest op natuurgras & kunstgras (FG / AG)</span>
-            </div>
-            <div class="hidden sm:inline-flex items-center gap-2 bg-black/35 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
-                <span>185 gram • Kwaschny ColorShield™ Technologie</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- =====================================================================
-         SECTIE 2: PRODUCT SHOWCASE — KWASCHNY CHROMACICK™ PRO
-         ===================================================================== -->
-    <section id="product" class="py-20 sm:py-28 bg-white">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-16">
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200/70">
-                    Collectie 2026
-                </span>
-                <h2 class="mt-4 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
-                    Maak kennis met de <span class="bg-gradient-to-r from-orange-500 via-rose-500 to-emerald-500 bg-clip-text text-transparent">Kwaschny ChromaKick™ Pro</span>
-                </h2>
-                <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-                    Een ultralichte wedstrijdschoen met onze gepatenteerde, krasvaste Kwaschny-kleurcoating en een uitneembare binnenzool-sensor voor nauwkeurige wedstrijdstatistieken.
-                </p>
+                <a href="#calorietracker" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-sage-100 hover:bg-sage-200/80 text-forest-900 font-semibold text-sm sm:text-base transition-colors border border-sage-200">
+                    Open Calorie- &amp; Leefstijlbalans
+                </a>
             </div>
 
-            <!-- Hoofd Productkaart -->
-            <div class="rounded-3xl bg-slate-50/90 border border-slate-200/80 p-6 sm:p-10 lg:p-12 shadow-sm">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                    
-                    <!-- Linker Realistische Productfotografie met Telemetry Overlays -->
-                    <div class="lg:col-span-6">
-                        <div class="relative rounded-2xl overflow-hidden shadow-lg bg-slate-900 aspect-[4/3] group">
-                            <img
-                                src="https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&w=1200&q=85"
-                                alt="Kwaschny ChromaKick Pro voetbalschoen op het grasveld"
-                                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=85';"
-                                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                            >
-                            <!-- Subtiel donker verloop voor leesbaarheid van de badges -->
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent"></div>
-
-                            <!-- Bovenste realistische spec-badge -->
-                            <div class="absolute top-4 left-4 flex items-center gap-2 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-md">
-                                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-orange-500 to-rose-500"></span>
-                                <span class="text-xs font-bold text-slate-900">ColorShield™ Kleurcoating</span>
-                            </div>
-
-                            <!-- Onderste realistische sensordata balk -->
-                            <div class="absolute bottom-4 inset-x-4 grid grid-cols-3 gap-2">
-                                <div class="bg-white/95 backdrop-blur-md rounded-2xl p-3 text-center shadow-sm">
-                                    <div class="text-xs text-slate-500 font-medium">Schotkracht</div>
-                                    <div class="text-sm sm:text-base font-extrabold text-slate-900">114 km/u</div>
-                                </div>
-                                <div class="bg-white/95 backdrop-blur-md rounded-2xl p-3 text-center shadow-sm">
-                                    <div class="text-xs text-slate-500 font-medium">Gewicht</div>
-                                    <div class="text-sm sm:text-base font-extrabold text-emerald-600">185 gram</div>
-                                </div>
-                                <div class="bg-white/95 backdrop-blur-md rounded-2xl p-3 text-center shadow-sm">
-                                    <div class="text-xs text-slate-500 font-medium">Accuduur</div>
-                                    <div class="text-sm sm:text-base font-extrabold text-orange-600">14 uur</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Rechter Specificaties & Knop naar product.html -->
-                    <div class="lg:col-span-6 space-y-6">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold">
-                            <span class="w-2 h-2 rounded-full bg-orange-500"></span>
-                            Op voorraad • Maten 36 t/m 47 (FG & AG)
-                        </div>
-
-                        <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
-                            Kwaschny ChromaKick™ Pro Editie
-                        </h3>
-
-                        <p class="text-slate-600 leading-relaxed">
-                            Ontwikkeld in onze Nederlandse werkplaats voor spelers die maximale balcontrole en opvallende clubkleuren zoeken. De microvezel bovenlaag is afgewerkt met flexibele Kwaschny-pigmentlak die niet barst of vervaagt in regen en modder, terwijl de binnenzool-chip al je sprints en schoten vastlegt.
-                        </p>
-
-                        <!-- Kleurrijke voetbal-kenmerken lijst -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                            <div class="flex items-center gap-3 p-3 rounded-2xl bg-white border border-slate-200/70">
-                                <span class="w-8 h-8 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center font-bold text-sm">01</span>
-                                <span class="text-sm font-semibold text-slate-800">Slijtvaste Clubkleur-Lak</span>
-                            </div>
-                            <div class="flex items-center gap-3 p-3 rounded-2xl bg-white border border-slate-200/70">
-                                <span class="w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center font-bold text-sm">02</span>
-                                <span class="text-sm font-semibold text-slate-800">Binnenzool Schotsensor</span>
-                            </div>
-                            <div class="flex items-center gap-3 p-3 rounded-2xl bg-white border border-slate-200/70">
-                                <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-sm">03</span>
-                                <span class="text-sm font-semibold text-slate-800">Carbon-Nylon Noppenzool</span>
-                            </div>
-                            <div class="flex items-center gap-3 p-3 rounded-2xl bg-white border border-slate-200/70">
-                                <span class="w-8 h-8 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center font-bold text-sm">04</span>
-                                <span class="text-sm font-semibold text-slate-800">Waterafstotend Bovenwerk</span>
-                            </div>
-                        </div>
-
-                        <div class="pt-3 flex flex-col sm:flex-row sm:items-center gap-4">
-                            <a href="product.html" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-neutral-900 hover:bg-neutral-800 text-white font-semibold text-sm sm:text-base shadow-md hover:shadow-lg transition-all">
-                                <span>Naar Productpagina (€ 129,95)</span>
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                                </svg>
-                            </a>
-                            <span class="text-xs text-slate-500 font-medium">
-                                Inclusief USB-C laadstation & reserve-veters
-                            </span>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- =====================================================================
-         SECTIE 3: INTERACTIEF CLUBKLEUREN LAB
-         ===================================================================== -->
-    <section id="kleurenlab" class="py-20 bg-slate-50 border-y border-slate-200/60">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-100 text-orange-800">
-                    Kwaschny Coating Studio
-                </span>
-                <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-slate-900">
-                    Kies jouw Clubkleuren in het Kwaschny Lab
-                </h2>
-                <p class="mt-3 text-slate-600">
-                    Selecteer hieronder een kleurstelling en bekijk de exacte RAL-kleurcode en lakafwerking waarmee wij jouw paar afwerken.
-                </p>
-            </div>
-
-            <!-- Clubkleur-pillen -->
-            <div class="flex flex-wrap justify-center gap-3 mb-8" role="group" aria-label="Kies een clubkleur">
-                <button type="button" onclick="selectColor('RAL 2004 • Hoogglans Metallic', 'Oranje Leeuwen Editie', 'from-orange-600 via-orange-500 to-amber-500')" class="px-4 py-2.5 rounded-full bg-white border border-slate-200 hover:border-orange-400 shadow-sm flex items-center gap-2.5 text-sm font-semibold text-slate-800 transition-all hover:scale-105">
-                    <span class="w-4 h-4 rounded-full bg-orange-500 shadow-inner"></span>
-                    <span>Oranje Leeuwen</span>
-                </button>
-                <button type="button" onclick="selectColor('RAL 5002 • Satin Carbon', 'Koningsblauw & Wit', 'from-[#1159A8] via-[#1E78D1] to-[#3B9AE8]')" class="px-4 py-2.5 rounded-full bg-white border border-slate-200 hover:border-sky-400 shadow-sm flex items-center gap-2.5 text-sm font-semibold text-slate-800 transition-all hover:scale-105">
-                    <span class="w-4 h-4 rounded-full bg-[#1E78D1] shadow-inner"></span>
-                    <span>Koningsblauw</span>
-                </button>
-                <button type="button" onclick="selectColor('RAL 3020 • Hoogglans Lak', 'Rood-Wit Kampioen', 'from-red-700 via-red-600 to-rose-500')" class="px-4 py-2.5 rounded-full bg-white border border-slate-200 hover:border-rose-400 shadow-sm flex items-center gap-2.5 text-sm font-semibold text-slate-800 transition-all hover:scale-105">
-                    <span class="w-4 h-4 rounded-full bg-red-600 shadow-inner"></span>
-                    <span>Rood-Wit Kampioen</span>
-                </button>
-                <button type="button" onclick="selectColor('RAL 6018 • Matte Turf Finish', 'Veldgroen & Goud', 'from-emerald-700 via-emerald-600 to-teal-500')" class="px-4 py-2.5 rounded-full bg-white border border-slate-200 hover:border-emerald-400 shadow-sm flex items-center gap-2.5 text-sm font-semibold text-slate-800 transition-all hover:scale-105">
-                    <span class="w-4 h-4 rounded-full bg-emerald-600 shadow-inner"></span>
-                    <span>Veldgroen</span>
-                </button>
-                <button type="button" onclick="selectColor('RAL 4008 • Parelmoer Night', 'Champions Night Paars', 'from-indigo-800 via-violet-700 to-purple-600')" class="px-4 py-2.5 rounded-full bg-white border border-slate-200 hover:border-violet-400 shadow-sm flex items-center gap-2.5 text-sm font-semibold text-slate-800 transition-all hover:scale-105">
-                    <span class="w-4 h-4 rounded-full bg-violet-600 shadow-inner"></span>
-                    <span>Champions Night</span>
-                </button>
-            </div>
-
-            <!-- Clubkleur Preview Kaart -->
-            <div id="color-preview-box" class="relative overflow-hidden rounded-3xl p-8 sm:p-12 bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 text-white transition-all duration-500 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-6">
-                <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_25%_20%,rgba(255,255,255,0.22),transparent_55%)]"></div>
-                <div class="relative z-10 space-y-2 text-center sm:text-left">
-                    <span class="inline-block px-3 py-0.5 rounded-full bg-black/20 backdrop-blur-sm text-xs font-bold uppercase tracking-wider">
-                        Geselecteerde Coating
-                    </span>
-                    <h3 id="color-name-display" class="text-2xl sm:text-3xl font-extrabold">Oranje Leeuwen Editie</h3>
-                    <p id="color-hex-display" class="font-mono text-xs sm:text-sm bg-black/20 inline-block px-3.5 py-1 rounded-full">
-                        RAL 2004 • Hoogglans Metallic
+            <!-- Kernbeloftes -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto text-left">
+                <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-xs">
+                    <div class="text-2xl font-editorial font-bold text-forest-900 mb-1">80 / 20-balans</div>
+                    <p class="text-xs sm:text-sm text-ink-700 leading-relaxed">
+                        <strong class="text-ink-900 font-semibold">Consistentie boven perfectie:</strong> 80% voedzame basis, 20% ruimte om ontspannen te genieten.
                     </p>
                 </div>
-                <a href="product.html" class="relative z-10 px-6 py-3.5 rounded-full bg-white text-slate-900 font-semibold text-sm shadow-md hover:bg-slate-50 hover:scale-105 transition-all whitespace-nowrap">
-                    Bestel in deze clubkleur →
-                </a>
+                <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-xs">
+                    <div class="text-2xl font-editorial font-bold text-terracotta-500 mb-1">4 Pijlers</div>
+                    <p class="text-xs sm:text-sm text-ink-700 leading-relaxed">
+                        <strong class="text-ink-900 font-semibold">Samenhangend fundament:</strong> Voeding, beweging, slaap en mentale veerkracht versterken elkaar.
+                    </p>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-xs">
+                    <div class="text-2xl font-editorial font-bold text-sage-600 mb-1">Wetenschappelijk Kompas</div>
+                    <p class="text-xs sm:text-sm text-ink-700 leading-relaxed">
+                        <strong class="text-ink-900 font-semibold">Nuchter &amp; toepasbaar:</strong> Bewezen richtlijnen vertaald naar kleine, haalbare stappen.
+                    </p>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- =====================================================================
-         SECTIE 4: SCREENSHOT / MATCH CENTER PREVIEW KADER
-         ===================================================================== -->
-    <section id="preview" class="py-20 bg-white">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-sky-50 text-sky-700 border border-sky-200/70">
-                    Match Center
-                </span>
-                <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-slate-900">
-                    Bekijk de Kwaschny Voetbal App
-                </h2>
-                <p class="mt-3 text-slate-600">
-                    Volg je schotkracht, heatmap op het veld en teamkleuren live na het laatste fluitsignaal.
+    <!-- 3. De 4 Gezondheidspijlers (Interactieve tabs zonder foto's) -->
+    <section id="pijlers" class="py-20 md:py-24 px-5 sm:px-6 bg-sage-50 border-y border-sage-100">
+        <div class="max-w-6xl mx-auto">
+            <div class="max-w-2xl mb-10">
+                <span class="text-xs font-semibold uppercase tracking-wider text-terracotta-600">Het Fundament</span>
+                <h2 class="font-editorial font-bold text-3xl sm:text-4xl text-forest-900 mt-1.5 mb-3">De 4 Gezondheidspijlers</h2>
+                <p class="text-ink-700 text-sm sm:text-base leading-relaxed">
+                    Kies een pijler hieronder om de kernrichtlijn, drie concrete dagelijkse stappen en een praktisch advies te bekijken.
                 </p>
             </div>
 
-            <!-- Browser-stijl venster voor je screenshot.png -->
-            <div class="rounded-3xl bg-white border border-slate-200 shadow-xl overflow-hidden">
-                <div class="flex items-center justify-between px-5 py-3.5 bg-slate-50 border-b border-slate-200/80">
-                    <div class="flex items-center gap-2">
-                        <span class="w-3 h-3 rounded-full bg-rose-400"></span>
-                        <span class="w-3 h-3 rounded-full bg-amber-400"></span>
-                        <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+            <!-- Tabbladen -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8" role="tablist" id="pillar-tabs">
+                <button type="button" role="tab" data-pillar="voeding" class="pillar-tab-btn active flex items-center gap-3 p-4 rounded-2xl bg-forest-900 text-cream-50 text-left transition-all shadow-xs">
+                    <span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <span class="block font-semibold text-sm sm:text-base">Voeding</span>
+                        <span class="block text-[11px] opacity-80">&amp; Hydratatie</span>
                     </div>
-                    <div class="px-4 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-500">
-                        kwaschny.nl/chromakick-matchcenter
-                    </div>
-                    <div class="w-10"></div>
-                </div>
-                <div class="p-3 sm:p-5 bg-slate-100/60">
-                    <img
-                        src="screenshot.png"
-                        alt="Screenshot van de Kwaschny BV Voetbal App"
-                        onerror="this.onerror=null; this.src='https://placehold.co/1200x650/16a34a/ffffff?text=Kwaschny+ChromaKick+Match+Center+(zet+screenshot.png+in+deze+map)';"
-                        class="w-full h-auto rounded-2xl object-cover shadow-sm"
-                    >
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- =====================================================================
-         SECTIE 5: OVER KWASCHNY BV & AFSLUITENDE CTA
-         ===================================================================== -->
-    <section id="over-ons" class="py-20 bg-gradient-to-b from-[#1668BE] to-[#2383DC] text-white">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6">
-            <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-bold uppercase tracking-wider">
-                Over Kwaschny BV
-            </span>
-            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-                Klaar voor de aftrap in jouw favoriete kleuren?
-            </h2>
-            <p class="text-base sm:text-lg text-white/90 max-w-2xl mx-auto leading-relaxed">
-                Kwaschny BV ontwikkelt kleurrijke sportinnovaties voor voetballers en teams die willen opvallen op elk veld. Bekijk alle maten, noppen-uitvoeringen en clubbundels op onze productpagina.
-            </p>
-            <div class="pt-4">
-                <a href="product.html" class="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-white text-slate-900 font-bold text-base shadow-xl hover:bg-slate-50 hover:scale-105 transition-all">
-                    <span>Bekijk ChromaKick™ op product.html</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                    </svg>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- =====================================================================
-         FOOTER
-         ===================================================================== -->
-    <footer class="bg-white border-t border-slate-200 py-12 text-slate-600">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div class="flex items-center gap-2.5">
-                <div class="w-7 h-7 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-xs">
-                    K
-                </div>
-                <span class="font-extrabold text-slate-900">Kwaschny BV</span>
-                <span class="text-xs text-slate-400">• Voetbal & Kleur © 2026</span>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-center gap-6 text-sm font-medium">
-                <a href="index.html" class="hover:text-slate-900 transition-colors">Home</a>
-                <a href="product.html" class="text-emerald-600 font-semibold hover:text-emerald-700 transition-colors">ChromaKick™ (product.html)</a>
-                <a href="#kleurenlab" class="hover:text-slate-900 transition-colors">Clubkleuren Lab</a>
-                <a href="#preview" class="hover:text-slate-900 transition-colors">Match App</a>
-            </div>
-
-            <form onsubmit="handleNewsletter(event)" class="flex items-center gap-2 w-full md:w-auto">
-                <input type="email" id="newsletter-email" required placeholder="jouw@clubmail.nl" class="w-full md:w-52 px-4 py-2 rounded-full bg-slate-100 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500">
-                <button type="submit" class="px-4 py-2 rounded-full bg-neutral-900 hover:bg-neutral-800 text-white text-sm font-semibold transition-colors whitespace-nowrap">
-                    Team-updates
                 </button>
-            </form>
+
+                <button type="button" role="tab" data-pillar="beweging" class="pillar-tab-btn flex items-center gap-3 p-4 rounded-2xl bg-white hover:bg-sage-100/50 text-forest-900 border border-sage-200 text-left transition-all">
+                    <span class="w-9 h-9 rounded-xl bg-sage-100 text-forest-900 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <span class="block font-semibold text-sm sm:text-base">Beweging</span>
+                        <span class="block text-[11px] text-ink-700">&amp; Kracht</span>
+                    </div>
+                </button>
+
+                <button type="button" role="tab" data-pillar="slaap" class="pillar-tab-btn flex items-center gap-3 p-4 rounded-2xl bg-white hover:bg-sage-100/50 text-forest-900 border border-sage-200 text-left transition-all">
+                    <span class="w-9 h-9 rounded-xl bg-sage-100 text-forest-900 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <span class="block font-semibold text-sm sm:text-base">Slaap</span>
+                        <span class="block text-[11px] text-ink-700">&amp; Herstel</span>
+                    </div>
+                </button>
+
+                <button type="button" role="tab" data-pillar="mentaal" class="pillar-tab-btn flex items-center gap-3 p-4 rounded-2xl bg-white hover:bg-sage-100/50 text-forest-900 border border-sage-200 text-left transition-all">
+                    <span class="w-9 h-9 rounded-xl bg-sage-100 text-forest-900 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                            <line x1="9" y1="9" x2="9.01" y2="9"/>
+                            <line x1="15" y1="9" x2="15.01" y2="9"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <span class="block font-semibold text-sm sm:text-base">Mentale</span>
+                        <span class="block text-[11px] text-ink-700">Veerkracht</span>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Pijler Overzichtskaart -->
+            <div id="pillar-detail-card" class="bg-white rounded-3xl p-6 sm:p-10 border border-sage-200 shadow-xs">
+                <!-- Dynamisch gevuld via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Gezondheids- & Leefstijlcheck -->
+    <section id="gezondheidscheck" class="py-20 md:py-24 px-5 sm:px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-semibold uppercase tracking-wider text-terracotta-600">Persoonlijk Kompas</span>
+                <h2 class="font-editorial font-bold text-3xl sm:text-4xl text-forest-900 mt-1.5 mb-3">Gezondheids- &amp; Leefstijlcheck</h2>
+                <p class="text-ink-700 text-sm sm:text-base">
+                    Stel de 6 vragen af op jouw gemiddelde week. Je ziet direct jouw vitaliteitsscore (0–100), de balans per pijler en een persoonlijk advies op maat.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- 6 Vragen Kolom -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-cream-200 shadow-xs space-y-7">
+                    
+                    <!-- 1. Groente & volwaardige voeding -->
+                    <div>
+                        <label class="block font-semibold text-sm sm:text-base text-forest-900 mb-2.5">1. Groente, fruit &amp; volwaardige voeding per dag</label>
+                        <div class="grid grid-cols-3 gap-2.5" id="q-nutrition-group">
+                            <button type="button" data-val="1" class="choice-btn py-2.5 px-3 rounded-xl border border-cream-200 bg-cream-50 text-xs sm:text-sm font-medium text-ink-800 hover:border-forest-900 transition-all">
+                                Weinig (1–2x)
+                            </button>
+                            <button type="button" data-val="2" class="choice-btn active py-2.5 px-3 rounded-xl border-2 border-forest-900 bg-sage-100 text-xs sm:text-sm font-semibold text-forest-900 transition-all">
+                                Redelijk (3–4x)
+                            </button>
+                            <button type="button" data-val="3" class="choice-btn py-2.5 px-3 rounded-xl border border-cream-200 bg-cream-50 text-xs sm:text-sm font-medium text-ink-800 hover:border-forest-900 transition-all">
+                                Rijk (5+ porties)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2. Waterinname -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="q-water" class="font-semibold text-sm sm:text-base text-forest-900">2. Dagelijkse water- en kruidenthee-inname</label>
+                            <span id="val-water" class="px-3 py-1 rounded-full bg-sage-100 text-forest-900 font-semibold text-xs sm:text-sm">1.5 liter</span>
+                        </div>
+                        <input id="q-water" type="range" min="0.5" max="3.5" step="0.25" value="1.5" class="w-full">
+                        <div class="flex justify-between text-[11px] text-ink-700 mt-1">
+                            <span>0.5 L</span>
+                            <span>1.5 – 2.5 L (richtlijn)</span>
+                            <span>3.5 L</span>
+                        </div>
+                    </div>
+
+                    <!-- 3. Dagelijkse beweging -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="q-move" class="font-semibold text-sm sm:text-base text-forest-900">3. Matig intensieve beweging per dag</label>
+                            <span id="val-move" class="px-3 py-1 rounded-full bg-sage-100 text-forest-900 font-semibold text-xs sm:text-sm">30 min</span>
+                        </div>
+                        <input id="q-move" type="range" min="0" max="90" step="5" value="30" class="w-full">
+                        <div class="flex justify-between text-[11px] text-ink-700 mt-1">
+                            <span>0 min</span>
+                            <span>30–45 min (richtlijn)</span>
+                            <span>90 min</span>
+                        </div>
+                    </div>
+
+                    <!-- 4. Slaapduur -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="q-sleep" class="font-semibold text-sm sm:text-base text-forest-900">4. Gemiddelde slaapduur per nacht</label>
+                            <span id="val-sleep" class="px-3 py-1 rounded-full bg-sage-100 text-forest-900 font-semibold text-xs sm:text-sm">7.5 uur</span>
+                        </div>
+                        <input id="q-sleep" type="range" min="4" max="10" step="0.5" value="7.5" class="w-full">
+                        <div class="flex justify-between text-[11px] text-ink-700 mt-1">
+                            <span>4 uur (kort)</span>
+                            <span>7–9 uur (optimaal)</span>
+                            <span>10 uur</span>
+                        </div>
+                    </div>
+
+                    <!-- 5. Slaapkwaliteit -->
+                    <div>
+                        <label class="block font-semibold text-sm sm:text-base text-forest-900 mb-2.5">5. Slaapkwaliteit &amp; uitgerust wakker worden</label>
+                        <div class="grid grid-cols-3 gap-2.5" id="q-sleepquality-group">
+                            <button type="button" data-val="1" class="choice-btn py-2.5 px-3 rounded-xl border border-cream-200 bg-cream-50 text-xs sm:text-sm font-medium text-ink-800 hover:border-forest-900 transition-all">
+                                Onrustig / moe
+                            </button>
+                            <button type="button" data-val="2" class="choice-btn active py-2.5 px-3 rounded-xl border-2 border-forest-900 bg-sage-100 text-xs sm:text-sm font-semibold text-forest-900 transition-all">
+                                Wisselend
+                            </button>
+                            <button type="button" data-val="3" class="choice-btn py-2.5 px-3 rounded-xl border border-cream-200 bg-cream-50 text-xs sm:text-sm font-medium text-ink-800 hover:border-forest-900 transition-all">
+                                Diep &amp; uitgerust
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 6. Stress & ontspanning -->
+                    <div>
+                        <label class="block font-semibold text-sm sm:text-base text-forest-900 mb-2.5">6. Dagelijkse stress &amp; ruimte voor ontspanning</label>
+                        <div class="grid grid-cols-3 gap-2.5" id="q-stress-group">
+                            <button type="button" data-val="1" class="choice-btn py-2.5 px-3 rounded-xl border border-cream-200 bg-cream-50 text-xs sm:text-sm font-medium text-ink-800 hover:border-forest-900 transition-all">
+                                Vaak opgejaagd
+                            </button>
+                            <button type="button" data-val="2" class="choice-btn active py-2.5 px-3 rounded-xl border-2 border-forest-900 bg-sage-100 text-xs sm:text-sm font-semibold text-forest-900 transition-all">
+                                Redelijk in balans
+                            </button>
+                            <button type="button" data-val="3" class="choice-btn py-2.5 px-3 rounded-xl border border-cream-200 bg-cream-50 text-xs sm:text-sm font-medium text-ink-800 hover:border-forest-900 transition-all">
+                                Kalm &amp; hersteld
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Realtime Score & Persoonlijk Advies -->
+                <div class="lg:col-span-5 lg:sticky lg:top-24">
+                    <div class="bg-sage-50 rounded-3xl p-6 sm:p-8 border border-sage-200 shadow-xs">
+                        <div class="flex items-center justify-between mb-5">
+                            <h3 class="font-editorial font-bold text-xl text-forest-900">Vitaliteitsscore</h3>
+                            <span id="score-badge" class="px-3 py-1 rounded-full bg-forest-900 text-cream-50 text-xs font-semibold">Goede basis</span>
+                        </div>
+
+                        <!-- Circulaire Meter -->
+                        <div class="flex items-center gap-5 bg-white p-5 rounded-2xl border border-sage-200/80 mb-6">
+                            <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+                                <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="42" stroke="#D8F3DC" stroke-width="9" fill="none"/>
+                                    <circle id="vitality-ring" cx="50" cy="50" r="42" stroke="#1B4332" stroke-width="9" fill="none"
+                                            stroke-dasharray="263.89" stroke-dashoffset="70" stroke-linecap="round"
+                                            class="transition-all duration-500 ease-out"/>
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                    <span id="vitality-score-num" class="font-editorial font-bold text-2xl text-forest-900">74</span>
+                                    <span class="text-[10px] text-ink-700 font-medium">/ 100</span>
+                                </div>
+                            </div>
+                            <p id="vitality-summary" class="text-xs sm:text-sm text-ink-800 leading-relaxed">
+                                Je hebt al een solide basis opgebouwd. Met een paar gerichte aanpassingen win je merkbaar meer energie.
+                            </p>
+                        </div>
+
+                        <!-- Deelbalken per Pijler -->
+                        <div class="space-y-3 mb-6">
+                            <div>
+                                <div class="flex justify-between text-xs font-medium mb-1">
+                                    <span class="text-forest-900">Voeding &amp; Hydratatie</span>
+                                    <span id="sub-voeding-txt" class="text-ink-700">70%</span>
+                                </div>
+                                <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-sage-100">
+                                    <div id="sub-voeding-bar" class="h-full bg-forest-900 rounded-full transition-all duration-500" style="width: 70%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-medium mb-1">
+                                    <span class="text-forest-900">Beweging &amp; Kracht</span>
+                                    <span id="sub-beweging-txt" class="text-ink-700">75%</span>
+                                </div>
+                                <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-sage-100">
+                                    <div id="sub-beweging-bar" class="h-full bg-sage-600 rounded-full transition-all duration-500" style="width: 75%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-medium mb-1">
+                                    <span class="text-forest-900">Slaap &amp; Herstel</span>
+                                    <span id="sub-slaap-txt" class="text-ink-700">80%</span>
+                                </div>
+                                <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-sage-100">
+                                    <div id="sub-slaap-bar" class="h-full bg-terracotta-500 rounded-full transition-all duration-500" style="width: 80%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-medium mb-1">
+                                    <span class="text-forest-900">Mentale Veerkracht</span>
+                                    <span id="sub-mentaal-txt" class="text-ink-700">70%</span>
+                                </div>
+                                <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-sage-100">
+                                    <div id="sub-mentaal-bar" class="h-full bg-sage-500 rounded-full transition-all duration-500" style="width: 70%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Persoonlijk Advies op Maat -->
+                        <div class="bg-forest-900 text-cream-50 rounded-2xl p-5">
+                            <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sage-200 mb-2">
+                                <svg class="w-4 h-4 text-terracotta-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                                <span>Persoonlijk Advies op Maat</span>
+                            </div>
+                            <ul id="action-plan-list" class="space-y-2 text-xs sm:text-sm text-cream-100/95 leading-relaxed">
+                                <!-- Gevuld via JS -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Calorie- & Leefstijlbalans (#calorietracker) -->
+    <section id="calorietracker" class="py-20 md:py-24 px-5 sm:px-6 bg-cream-100/80 border-y border-cream-200">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-terracotta-600">Energie &amp; Voedingsbalans</span>
+                    <h2 class="font-editorial font-bold text-3xl sm:text-4xl text-forest-900 mt-1.5 mb-3">Calorie- &amp; Leefstijlbalans</h2>
+                    <p class="text-ink-700 text-sm sm:text-base leading-relaxed">
+                        Houd bij hoeveel energie je op een dag binnenkrijgt en ontdek direct of dit gezond aansluit bij jouw persoonlijke lichaam, activiteitsniveau en leefstijldoel.
+                    </p>
+                </div>
+                <button id="cal-reset-day-btn" type="button" class="self-start md:self-auto text-xs font-semibold text-ink-700 hover:text-forest-900 underline underline-offset-4 transition-colors">
+                    Maaltijden van vandaag wissen
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Linker Kolom: Stap 1 (Profiel) & Stap 2 (Maaltijdlogger) -->
+                <div class="lg:col-span-7 space-y-6">
+                    
+                    <!-- Stap 1: Persoonlijk Leefstijlprofiel (Mifflin-St Jeor) -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-cream-200 shadow-xs">
+                        <div class="flex items-center justify-between gap-2 mb-5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-full bg-forest-900 text-cream-50 text-xs font-bold flex items-center justify-center">1</span>
+                                <h3 class="font-bold text-lg sm:text-xl text-forest-900">Persoonlijk Leefstijlprofiel</h3>
+                            </div>
+                            <span class="text-[11px] font-medium text-ink-700">Mifflin-St Jeor formule</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                            <!-- Geslacht -->
+                            <div>
+                                <label class="block text-xs font-semibold text-forest-900 mb-1.5">Geslacht</label>
+                                <div class="grid grid-cols-2 gap-2" id="cal-gender-group">
+                                    <button type="button" data-val="vrouw" class="cal-gender-btn active py-2.5 px-3 rounded-xl border-2 border-forest-900 bg-sage-100 text-xs sm:text-sm font-semibold text-forest-900 transition-all">
+                                        Vrouw
+                                    </button>
+                                    <button type="button" data-val="man" class="cal-gender-btn py-2.5 px-3 rounded-xl border border-cream-200 bg-cream-50 text-xs sm:text-sm font-medium text-ink-800 hover:border-forest-900 transition-all">
+                                        Man
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Leeftijd -->
+                            <div>
+                                <label for="cal-age" class="block text-xs font-semibold text-forest-900 mb-1.5">Leeftijd (jaar)</label>
+                                <input id="cal-age" type="number" min="16" max="100" value="34" class="w-full px-3.5 py-2.5 rounded-xl border border-cream-200 bg-cream-50 text-sm text-ink-900 focus:outline-none focus:border-forest-900 focus:bg-white transition-colors">
+                            </div>
+
+                            <!-- Gewicht -->
+                            <div>
+                                <label for="cal-weight" class="block text-xs font-semibold text-forest-900 mb-1.5">Gewicht (kg)</label>
+                                <input id="cal-weight" type="number" min="40" max="220" step="0.5" value="72" class="w-full px-3.5 py-2.5 rounded-xl border border-cream-200 bg-cream-50 text-sm text-ink-900 focus:outline-none focus:border-forest-900 focus:bg-white transition-colors">
+                            </div>
+
+                            <!-- Lengte -->
+                            <div>
+                                <label for="cal-height" class="block text-xs font-semibold text-forest-900 mb-1.5">Lengte (cm)</label>
+                                <input id="cal-height" type="number" min="135" max="225" value="174" class="w-full px-3.5 py-2.5 rounded-xl border border-cream-200 bg-cream-50 text-sm text-ink-900 focus:outline-none focus:border-forest-900 focus:bg-white transition-colors">
+                            </div>
+                        </div>
+
+                        <!-- Activiteitsniveau -->
+                        <div class="mb-5">
+                            <label for="cal-activity" class="block text-xs font-semibold text-forest-900 mb-1.5">Activiteitsniveau</label>
+                            <select id="cal-activity" class="w-full px-3.5 py-2.5 rounded-xl border border-cream-200 bg-cream-50 text-sm text-ink-900 focus:outline-none focus:border-forest-900 focus:bg-white transition-colors">
+                                <option value="1.2">Zittend (kantoorwerk, weinig extra beweging)</option>
+                                <option value="1.375" selected>Licht actief (1–3x per week sporten of dagelijks wandelen)</option>
+                                <option value="1.55">Matig actief (3–5x per week sporten)</option>
+                                <option value="1.725">Zeer actief (6–7x intensief sporten of fysiek werk)</option>
+                            </select>
+                        </div>
+
+                        <!-- Persoonlijk doel -->
+                        <div>
+                            <label class="block text-xs font-semibold text-forest-900 mb-1.5">Leefstijldoel</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="cal-goal-group">
+                                <button type="button" data-goal="lose" class="cal-goal-btn py-2.5 px-3 rounded-xl border border-cream-200 bg-cream-50 text-left hover:border-forest-900 transition-all">
+                                    <span class="block text-xs sm:text-sm font-semibold text-ink-900">Verantwoord afvallen</span>
+                                    <span class="block text-[11px] text-ink-700">-350 kcal tekort</span>
+                                </button>
+                                <button type="button" data-goal="maintain" class="cal-goal-btn active py-2.5 px-3 rounded-xl border-2 border-forest-900 bg-sage-100 text-left transition-all">
+                                    <span class="block text-xs sm:text-sm font-semibold text-forest-900">Op gewicht blijven</span>
+                                    <span class="block text-[11px] text-forest-900/75">Onderhoudsbalans</span>
+                                </button>
+                                <button type="button" data-goal="gain" class="cal-goal-btn py-2.5 px-3 rounded-xl border border-cream-200 bg-cream-50 text-left hover:border-forest-900 transition-all">
+                                    <span class="block text-xs sm:text-sm font-semibold text-ink-900">Gezond aankomen</span>
+                                    <span class="block text-[11px] text-ink-700">+300 kcal opbouw</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stap 2: Dagelijkse Maaltijd- & Calorielogger -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-cream-200 shadow-xs">
+                        <div class="flex items-center gap-2.5 mb-4">
+                            <span class="w-7 h-7 rounded-full bg-forest-900 text-cream-50 text-xs font-bold flex items-center justify-center">2</span>
+                            <h3 class="font-bold text-lg sm:text-xl text-forest-900">Dagelijkse Maaltijd- &amp; Calorielogger</h3>
+                        </div>
+
+                        <!-- 8 Nederlandse Snelkeuzes (Zonder plaatjes) -->
+                        <div class="mb-6">
+                            <span class="block text-xs font-semibold text-ink-700 mb-2">Snelle keuzes (1 klik om toe te voegen):</span>
+                            <div class="flex flex-wrap gap-2" id="quick-meals-container">
+                                <!-- Gevuld via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Eigen Invoerformulier -->
+                        <form id="custom-meal-form" class="p-4 sm:p-5 rounded-2xl bg-cream-50 border border-cream-200 space-y-3.5 mb-6">
+                            <div class="text-xs font-semibold uppercase tracking-wider text-forest-900">Eigen maaltijd of tussendoortje toevoegen</div>
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                                <div class="sm:col-span-6">
+                                    <label for="meal-name" class="sr-only">Naam maaltijd</label>
+                                    <input id="meal-name" type="text" required placeholder="Bijv. Volkoren brood met hummus" class="w-full px-3.5 py-2.5 rounded-xl border border-cream-200 bg-white text-sm text-ink-900 focus:outline-none focus:border-forest-900">
+                                </div>
+                                <div class="sm:col-span-3">
+                                    <label for="meal-moment" class="sr-only">Maaltijdmoment</label>
+                                    <select id="meal-moment" class="w-full px-3 py-2.5 rounded-xl border border-cream-200 bg-white text-sm text-ink-900 focus:outline-none focus:border-forest-900">
+                                        <option value="Ontbijt">Ontbijt</option>
+                                        <option value="Lunch" selected>Lunch</option>
+                                        <option value="Diner">Diner</option>
+                                        <option value="Tussendoor">Tussendoor</option>
+                                    </select>
+                                </div>
+                                <div class="sm:col-span-3">
+                                    <label for="meal-kcal" class="sr-only">Calorieën (kcal)</label>
+                                    <input id="meal-kcal" type="number" min="1" max="3500" required placeholder="kcal" class="w-full px-3.5 py-2.5 rounded-xl border border-cream-200 bg-white text-sm text-ink-900 focus:outline-none focus:border-forest-900">
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                                <div class="flex items-center gap-3.5 text-xs">
+                                    <span class="font-medium text-ink-700">Type voeding:</span>
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                        <input type="radio" name="meal-quality" value="basis" checked class="accent-forest-900">
+                                        <span class="text-ink-900 font-semibold">Voedzame basis</span>
+                                    </label>
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                        <input type="radio" name="meal-quality" value="extra" class="accent-terracotta-500">
+                                        <span class="text-ink-800">Extra</span>
+                                    </label>
+                                </div>
+
+                                <button type="submit" class="px-5 py-2.5 rounded-full bg-forest-900 hover:bg-forest-800 text-cream-50 text-xs sm:text-sm font-semibold transition-colors shadow-xs">
+                                    + Toevoegen
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Gelogde maaltijden overzicht -->
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <h4 class="font-semibold text-sm text-forest-900">Gelogd vandaag (<span id="logged-meals-count">0</span> items)</h4>
+                                <span id="basis-ratio-label" class="text-xs font-medium text-ink-700">Verdeling basis vs. extra: —</span>
+                            </div>
+                            <div id="logged-meals-list" class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
+                                <!-- Gevuld via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rechter Kolom: Stap 3 (Live Calorie-meter & Gezondheidsbeoordeling) -->
+                <div class="lg:col-span-5 lg:sticky lg:top-24">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sage-200 shadow-xs">
+                        <div class="flex items-center justify-between gap-2 mb-5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-full bg-terracotta-500 text-white text-xs font-bold flex items-center justify-center">3</span>
+                                <h3 class="font-bold text-lg sm:text-xl text-forest-900">Live Calorie-meter</h3>
+                            </div>
+                            <span id="cal-status-badge" class="px-3 py-1 rounded-full bg-sage-100 text-forest-900 text-xs font-semibold">
+                                Start met loggen
+                            </span>
+                        </div>
+
+                        <!-- Voortgangsmeter & Bandbreedte -->
+                        <div class="bg-cream-50 rounded-2xl p-5 border border-cream-200 mb-6">
+                            <div class="flex items-baseline justify-between gap-2 mb-1">
+                                <div>
+                                    <span id="cal-consumed-num" class="font-editorial font-bold text-3xl sm:text-4xl text-forest-900">0</span>
+                                    <span class="text-sm text-ink-700 font-medium"> / <span id="cal-target-num">2050</span> kcal</span>
+                                </div>
+                                <span id="cal-remaining-text" class="text-xs font-semibold text-sage-600">2050 kcal over</span>
+                            </div>
+
+                            <p class="text-xs text-ink-700 mb-3">
+                                Gezonde bandbreedte (±150 kcal): <strong id="cal-range-text" class="text-forest-900">1900 – 2200 kcal</strong>
+                            </p>
+
+                            <div class="w-full h-3.5 bg-sage-100 rounded-full overflow-hidden mb-2">
+                                <div id="cal-progress-bar" class="h-full bg-forest-900 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                            <div class="flex justify-between text-[11px] text-ink-700">
+                                <span>0 kcal</span>
+                                <span id="cal-pct-label">0% van dagdoel</span>
+                                <span id="cal-max-scale-label">2560 kcal</span>
+                            </div>
+
+                            <!-- Verdeling Voedzame basis vs. Extra -->
+                            <div class="mt-4 pt-3.5 border-t border-cream-200">
+                                <div class="flex justify-between text-[11px] font-medium text-ink-800 mb-1.5">
+                                    <span>Voedzame basis: <strong id="basis-kcal-txt">0 kcal</strong> (<span id="basis-pct-txt">0%</span>)</span>
+                                    <span>Extra: <strong id="extra-kcal-txt">0 kcal</strong> (<span id="extra-pct-txt">0%</span>)</span>
+                                </div>
+                                <div class="w-full h-2 bg-cream-200 rounded-full overflow-hidden flex">
+                                    <div id="basis-split-bar" class="h-full bg-sage-600 transition-all duration-500" style="width: 0%"></div>
+                                    <div id="extra-split-bar" class="h-full bg-terracotta-500 transition-all duration-500" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Macro-richtlijnen -->
+                        <div class="mb-6">
+                            <h4 class="font-semibold text-xs uppercase tracking-wider text-ink-700 mb-2.5">Dagelijkse Macro-richtlijnen</h4>
+                            <div class="grid grid-cols-3 gap-2.5 text-center">
+                                <div class="p-3 rounded-2xl bg-sage-50 border border-sage-100">
+                                    <span class="block text-[11px] text-ink-700">Eiwitten</span>
+                                    <span id="macro-protein" class="font-bold text-sm sm:text-base text-forest-900">115 g</span>
+                                </div>
+                                <div class="p-3 rounded-2xl bg-sage-50 border border-sage-100">
+                                    <span class="block text-[11px] text-ink-700">Koolhydraten</span>
+                                    <span id="macro-carbs" class="font-bold text-sm sm:text-base text-forest-900">245 g</span>
+                                </div>
+                                <div class="p-3 rounded-2xl bg-sage-50 border border-sage-100">
+                                    <span class="block text-[11px] text-ink-700">Vetten</span>
+                                    <span id="macro-fats" class="font-bold text-sm sm:text-base text-forest-900">68 g</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Gezondheidsbeoordeling -->
+                        <div id="cal-verdict-box" class="rounded-2xl p-5 bg-forest-900 text-cream-50 transition-colors duration-300">
+                            <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sage-200 mb-2">
+                                <svg class="w-4 h-4 text-terracotta-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 16v-4"/>
+                                    <path d="M12 8h.01"/>
+                                </svg>
+                                <span>Gezondheidsbeoordeling</span>
+                            </div>
+                            <h4 id="cal-verdict-title" class="font-bold text-base sm:text-lg text-white mb-1.5">
+                                Nog geen maaltijden ingevoerd
+                            </h4>
+                            <p id="cal-verdict-desc" class="text-xs sm:text-sm text-cream-100/90 leading-relaxed">
+                                Voeg je eerste maaltijd of tussendoortje toe. Op basis van jouw persoonlijke leefstijlprofiel beoordelen we direct of je energie-inname gezond in balans is.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Dagelijkse Gewoonte-Bouwer (#dagritme) -->
+    <section id="dagritme" class="py-20 md:py-24 px-5 sm:px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-terracotta-600">Vandaag in Actie</span>
+                    <h2 class="font-editorial font-bold text-3xl sm:text-4xl text-forest-900 mt-1.5">Dagelijkse Gewoonte-Bouwer</h2>
+                </div>
+                <button id="reset-habits-btn" type="button" class="self-start md:self-auto text-xs font-semibold text-ink-700 hover:text-forest-900 underline underline-offset-4 transition-colors">
+                    Dagvoortgang resetten
+                </button>
+            </div>
+
+            <!-- Totale Dagvoortgangsbalk -->
+            <div class="bg-white rounded-3xl p-6 sm:p-7 border border-cream-200 shadow-xs mb-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                    <div>
+                        <span class="font-bold text-base sm:text-lg text-forest-900">Totale Dagvoortgang</span>
+                        <p id="habit-feedback" class="text-xs sm:text-sm text-ink-700 mt-0.5">
+                            Begin klein: tik een glas water aan of vink een micro-gewoonte af.
+                        </p>
+                    </div>
+                    <span id="habit-total-pct" class="font-editorial font-bold text-2xl text-terracotta-500">0%</span>
+                </div>
+                <div class="w-full h-3.5 bg-sage-100 rounded-full overflow-hidden">
+                    <div id="habit-total-bar" class="h-full bg-gradient-to-r from-forest-900 via-sage-600 to-terracotta-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- 2-liter Waterglazenteller (8 glazen van 250 ml) -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-7 border border-cream-200 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-lg text-forest-900">2-Liter Waterteller</h3>
+                            <span id="water-liters-label" class="px-2.5 py-1 rounded-full bg-sage-100 text-forest-900 text-xs font-semibold">0 / 8 glazen (0L)</span>
+                        </div>
+                        <p class="text-xs text-ink-700 mb-6">Tik op de 8 glazen (250 ml per glas) om je hydratatie van vandaag bij te houden.</p>
+
+                        <div class="grid grid-cols-4 gap-3 mb-6" id="water-glasses-grid">
+                            <!-- Dynamisch gevuld via JS -->
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-4 border-t border-cream-200/80 text-xs text-ink-700">
+                        <span>250 ml per glas</span>
+                        <button id="add-water-btn" type="button" class="px-3.5 py-1.5 rounded-full bg-sage-100 hover:bg-sage-200 text-forest-900 font-semibold transition-colors">
+                            +1 Glas
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 6 Afvinkbare Micro-gewoontes -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-7 border border-cream-200 shadow-xs">
+                    <h3 class="font-bold text-lg text-forest-900 mb-1.5">6 Dagelijkse Micro-gewoontes</h3>
+                    <p class="text-xs text-ink-700 mb-5">Kleine, haalbare ankers verspreid over je dag voor duurzame energie.</p>
+
+                    <div class="space-y-2.5" id="micro-habits-list">
+                        <!-- Dynamisch gevuld via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Kennisbank (Mythes vs. Feiten) -->
+    <section id="mythes" class="py-20 md:py-24 px-5 sm:px-6 bg-sage-50 border-t border-sage-100">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-semibold uppercase tracking-wider text-terracotta-600">Nuchtere Wetenschap</span>
+                <h2 class="font-editorial font-bold text-3xl sm:text-4xl text-forest-900 mt-1.5 mb-3">Kennisbank: Mythes vs. Feiten</h2>
+                <p class="text-ink-700 text-sm sm:text-base">
+                    Filter op onderwerp en ontdek hoe betrouwbaar onderzoek hardnekkige gezondheidsmythes weerlegt.
+                </p>
+            </div>
+
+            <!-- Filterknoppen -->
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-10" id="myth-filters">
+                <button type="button" data-topic="all" class="myth-filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-forest-900 text-cream-50 transition-colors">
+                    Alles
+                </button>
+                <button type="button" data-topic="voeding" class="myth-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-forest-900 border border-sage-200 hover:bg-sage-100 transition-colors">
+                    Voeding
+                </button>
+                <button type="button" data-topic="beweging" class="myth-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-forest-900 border border-sage-200 hover:bg-sage-100 transition-colors">
+                    Beweging
+                </button>
+                <button type="button" data-topic="slaap" class="myth-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-forest-900 border border-sage-200 hover:bg-sage-100 transition-colors">
+                    Slaap
+                </button>
+            </div>
+
+            <!-- Filterbare Kaarten -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="myths-grid">
+                <!-- Dynamisch gevuld via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Footer met Medische Disclaimer (Zonder natuur-fotobanner) -->
+    <footer class="bg-forest-900 text-cream-100 pt-16 pb-12 px-5 sm:px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-forest-800">
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-8 h-8 rounded-lg bg-sage-100 text-forest-900 flex items-center justify-center">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M12 22c4.97 0 9-4.03 9-9-4.97 0-9 4.03-9 9z"/>
+                                <path d="M12 22c-4.97 0-9-4.03-9-9 4.97 0 9 4.03 9 9z"/>
+                                <path d="M12 13V3"/>
+                            </svg>
+                        </div>
+                        <span class="font-editorial font-bold text-lg text-white">Vitaal &amp; Helder</span>
+                    </div>
+                    <p class="text-sm text-sage-200/85 leading-relaxed max-w-sm">
+                        Een rustig en wetenschappelijk onderbouwd kompas voor duurzame leefstijl, voedingsbalans, beweging en herstel.
+                    </p>
+                </div>
+
+                <div class="md:col-span-3">
+                    <h4 class="font-semibold text-sm text-white uppercase tracking-wider mb-3">Onderdelen</h4>
+                    <ul class="space-y-2 text-sm text-sage-200/85">
+                        <li><a href="#pijlers" class="hover:text-white transition-colors">De 4 Pijlers</a></li>
+                        <li><a href="#gezondheidscheck" class="hover:text-white transition-colors">Gezondheidscheck</a></li>
+                        <li><a href="#calorietracker" class="hover:text-white transition-colors">Calorietracker</a></li>
+                        <li><a href="#dagritme" class="hover:text-white transition-colors">Dagritme</a></li>
+                        <li><a href="#mythes" class="hover:text-white transition-colors">Mythes &amp; Feiten</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4">
+                    <div class="bg-forest-950/70 rounded-2xl p-5 border border-forest-800">
+                        <h4 class="font-semibold text-xs text-terracotta-500 uppercase tracking-wider mb-2">Medische Disclaimer</h4>
+                        <p class="text-xs text-sage-100/85 leading-relaxed">
+                            De informatie, calorieberekeningen en zelfchecks op <strong>Vitaal &amp; Helder</strong> zijn uitsluitend bedoeld voor educatieve en informatieve doeleinden. Deze website vormt geen vervanging voor persoonlijk medisch of voedingskundig advies, diagnose of behandeling. Raadpleeg bij gezondheidsklachten, zwangerschap, eetproblematiek of medicijngebruik altijd een huisarts of erkend diëtist.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sage-200/65">
+                <p>&copy; 2026 Vitaal &amp; Helder. Alle rechten voorbehouden.</p>
+                <p>Rust, ritme en helderheid in elke dag.</p>
+            </div>
         </div>
     </footer>
 
-    <!-- JavaScript voor interactiviteit -->
+    <!-- Volledige Interactieve JavaScript Logica -->
     <script>
-        // Mobiel menu toggle
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const iconOpen = document.getElementById('menu-icon-open');
-        const iconClose = document.getElementById('menu-icon-close');
-
-        if (mobileMenuBtn && mobileMenu) {
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- 0. MOBIEL MENU ---
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
             mobileMenuBtn.addEventListener('click', () => {
-                const isHidden = mobileMenu.classList.contains('hidden');
-                mobileMenu.classList.toggle('hidden', !isHidden);
-                iconOpen.classList.toggle('hidden', isHidden);
-                iconClose.classList.toggle('hidden', !isHidden);
+                const isHidden = mobileMenu.classList.toggle('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
             });
-        }
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                });
+            });
 
-        // Clubkleuren Lab kleurwissel
-        function selectColor(coatingSpec, name, gradientClasses) {
+            // --- 1. DE 4 GEZONDHEIDSPIJLERS (TABS ZONDER FOTO'S) ---
+            const pillarsContent = {
+                voeding: {
+                    badge: 'Pijler 1 • Brandstof & Bouwstenen',
+                    title: 'Voeding & Hydratatie',
+                    coreGuideline: 'Kies voor onbewerkte, vezelrijke voeding volgens de 80/20-balans en houd je vochtbalans gedurende de dag stabiel.',
+                    steps: [
+                        { label: 'Groente & Fruit', value: 'Eet dagelijks minimaal 400–500 gram groente en fruit voor vezels, vitaminen en een gezonde darmflora.' },
+                        { label: 'Hydratatie', value: 'Drink 1,5 tot 2,5 liter water of ongezoete thee verspreid over de dag voor heldere concentratie.' },
+                        { label: 'Eiwitten & Gezonde Vetten', value: 'Combineer elke hoofdmaaltijd met volwaardige eiwitten (peulvruchten, vis, ei, zuivel, noten) voor langdurige verzadiging.' }
+                    ],
+                    tip: 'Begin je ochtend direct na het opstaan met één groot glas water voordat je koffie neemt, en voeg bij de lunch standaard een handje rauwkost of fruit toe.'
+                },
+                beweging: {
+                    badge: 'Pijler 2 • Vitaliteit & Belastbaarheid',
+                    title: 'Beweging & Kracht',
+                    coreGuideline: 'Combineer dagelijkse matig intensieve beweging met tweemaal per week spierversterkende prikkels en doorbreek langdurig zitten.',
+                    steps: [
+                        { label: 'Dagelijkse Beweegbasis', value: 'Beweeg minstens 30 minuten per dag matig intensief, zoals stevig wandelen of fietsen in de buitenlucht.' },
+                        { label: 'Spier- & Botkracht', value: 'Doe minimaal 2 keer per week spierversterkende oefeningen voor behoud van spiermassa en een sterke stofwisseling.' },
+                        { label: 'Zitonderbreking', value: 'Sta elk uur 2 tot 3 minuten op om even te rekken of te lopen zodat je doorbloeding actief blijft.' }
+                    ],
+                    tip: 'Maak na de lunch een korte wandeling van 10 tot 15 minuten: dit verbetert direct je spijsvertering en voorkomt een middagdip.'
+                },
+                slaap: {
+                    badge: 'Pijler 3 • Diep Herstel & Geheugen',
+                    title: 'Slaap & Herstel',
+                    coreGuideline: 'Bescherm je biologische klok met vaste opstatijden, ochtenddaglicht en een rustige, prikkelarme overgang naar de nacht.',
+                    steps: [
+                        { label: 'Slaapduur', value: 'Richt je op 7 tot 9 uur slaap per nacht zodat lichaam en hersenen volledig kunnen herstellen.' },
+                        { label: 'Vaste Opstatijd', value: 'Sta elke dag rond hetzelfde tijdstip op (ook in het weekend maximaal 1 uur verschil) voor een stabiel slaap-waakritme.' },
+                        { label: 'Koele & Donkere Kamer', value: 'Houd je slaapkamer koel (rond 16–18°C), stil en goed verduisterd voor diepere slaapfasen.' }
+                    ],
+                    tip: 'Zoek binnen 30 minuten na het wakker worden 10 minuten natuurlijk daglicht op en leg je smartphone 45 minuten voor het slapen buiten handbereik.'
+                },
+                mentaal: {
+                    badge: 'Pijler 4 • Kalmte & Focus',
+                    title: 'Mentale Veerkracht',
+                    coreGuideline: 'Stress is pas belastend zonder herstel: plan bewuste micropauzes, doseer digitale prikkels en koester echte aandacht.',
+                    steps: [
+                        { label: 'Adem & Micropauzes', value: 'Neem dagelijks 5 tot 10 minuten voor vertraagde ademhaling of rust zonder scherm of agenda.' },
+                        { label: 'Prikkelhygiëne', value: 'Zet onnodige meldingen uit en creëer vaste momenten waarop je niet bereikbaar hoeft te zijn.' },
+                        { label: 'Oprechte Verbinding', value: 'Investeer in onverdeelde aandacht met mensen om je heen; sociale steun verlaagt aantoonbaar je stressniveau.' }
+                    ],
+                    tip: 'Pas bij spanning twee minuten lang de 4-6 ademhaling toe (4 seconden rustig inademen, 6 seconden langzaam uitademen) om je hartslag te kalmeren.'
+                }
+            };
+
+            const pillarDetailCard = document.getElementById('pillar-detail-card');
+            const pillarTabBtns = document.querySelectorAll('.pillar-tab-btn');
+
+            function renderPillar(key) {
+                const data = pillarsContent[key];
+                pillarDetailCard.innerHTML = `
+                    <div class="animate-reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        <div class="lg:col-span-7">
+                            <span class="inline-block px-3 py-1 rounded-full bg-sage-100 text-forest-900 text-xs font-semibold mb-3">${data.badge}</span>
+                            <h3 class="font-editorial font-bold text-2xl sm:text-3xl text-forest-900 mb-3">${data.title}</h3>
+                            <div class="p-4 rounded-2xl bg-sage-50 border border-sage-200/80 mb-6">
+                                <span class="block text-[11px] font-semibold uppercase tracking-wider text-sage-600 mb-1">Kernrichtlijn</span>
+                                <p class="text-sm sm:text-base font-medium text-forest-900 leading-relaxed">${data.coreGuideline}</p>
+                            </div>
+                            
+                            <h4 class="font-semibold text-xs uppercase tracking-wider text-ink-700 mb-3">3 Concrete Richtlijnen</h4>
+                            <div class="space-y-2.5">
+                                ${data.steps.map((step, idx) => `
+                                    <div class="p-3.5 rounded-2xl bg-cream-50 border border-cream-200 flex items-start gap-3">
+                                        <span class="w-6 h-6 rounded-full bg-forest-900 text-cream-50 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                                        <div>
+                                            <span class="block font-semibold text-xs sm:text-sm text-forest-900">${step.label}</span>
+                                            <span class="block text-xs sm:text-sm text-ink-700 leading-relaxed mt-0.5">${step.value}</span>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 bg-sage-100/75 rounded-2xl p-6 border border-sage-200">
+                            <div class="flex items-center gap-2 font-bold text-base text-forest-900 mb-3">
+                                <span class="w-7 h-7 rounded-full bg-terracotta-500 text-white flex items-center justify-center text-xs font-bold">Tip</span>
+                                <span>Praktische toepastip</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-ink-800 leading-relaxed">
+                                ${data.tip}
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            pillarTabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    pillarTabBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-forest-900', 'text-cream-50', 'shadow-xs');
+                        b.classList.add('bg-white', 'text-forest-900', 'border', 'border-sage-200');
+                        const iconBox = b.querySelector('span:first-child');
+                        iconBox.classList.remove('bg-white/15');
+                        iconBox.classList.add('bg-sage-100', 'text-forest-900');
+                        const subText = b.querySelector('span:last-child span:last-child');
+                        if (subText) subText.classList.add('text-ink-700');
+                    });
+
+                    btn.classList.add('active', 'bg-forest-900', 'text-cream-50', 'shadow-xs');
+                    btn.classList.remove('bg-white', 'text-forest-900', 'border', 'border-sage-200');
+                    const activeIconBox = btn.querySelector('span:first-child');
+                    activeIconBox.classList.add('bg-white/15');
+                    activeIconBox.classList.remove('bg-sage-100', 'text-forest-900');
+                    const activeSubText = btn.querySelector('span:last-child span:last-child');
+                    if (activeSubText) activeSubText.classList.remove('text-ink-700');
+
+                    renderPillar(btn.dataset.pillar);
+                });
+            });
+
+            renderPillar('voeding');
+
+            // --- 2. GEZONDHEIDS- & LEEFSTIJLCHECK (6 SLIDERS/KEUZES) ---
+            const checkState = {
+                nutrition: 2,
+                water: 1.5,
+                move: 30,
+                sleep: 7.5,
+                sleepQuality: 2,
+                stress: 2
+            };
+
+            const qWater = document.getElementById('q-water');
+            const qMove = document.getElementById('q-move');
+            const qSleep = document.getElementById('q-sleep');
+
+            qWater.addEventListener('input', (e) => {
+                checkState.water = parseFloat(e.target.value);
+                document.getElementById('val-water').textContent = `${checkState.water} liter`;
+                calculateVitality();
+            });
+
+            qMove.addEventListener('input', (e) => {
+                checkState.move = parseInt(e.target.value, 10);
+                document.getElementById('val-move').textContent = `${checkState.move} min`;
+                calculateVitality();
+            });
+
+            qSleep.addEventListener('input', (e) => {
+                checkState.sleep = parseFloat(e.target.value);
+                document.getElementById('val-sleep').textContent = `${checkState.sleep} uur`;
+                calculateVitality();
+            });
+
+            function setupChoiceGroup(groupId, stateKey) {
+                const group = document.getElementById(groupId);
+                const buttons = group.querySelectorAll('.choice-btn');
+                buttons.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        buttons.forEach(b => {
+                            b.classList.remove('active', 'border-2', 'border-forest-900', 'bg-sage-100', 'font-semibold', 'text-forest-900');
+                            b.classList.add('border', 'border-cream-200', 'bg-cream-50', 'font-medium', 'text-ink-800');
+                        });
+                        btn.classList.add('active', 'border-2', 'border-forest-900', 'bg-sage-100', 'font-semibold', 'text-forest-900');
+                        btn.classList.remove('border', 'border-cream-200', 'bg-cream-50', 'font-medium', 'text-ink-800');
+                        checkState[stateKey] = parseInt(btn.dataset.val, 10);
+                        calculateVitality();
+                    });
+                });
+            }
+
+            setupChoiceGroup('q-nutrition-group', 'nutrition');
+            setupChoiceGroup('q-sleepquality-group', 'sleepQuality');
+            setupChoiceGroup('q-stress-group', 'stress');
+
+            function calculateVitality() {
+                // 1. Voeding & Hydratatie
+                let waterScore = Math.min(100, Math.round((checkState.water / 2.0) * 100));
+                if (checkState.water > 3.0) waterScore = 92;
+                const nutritionScore = checkState.nutrition === 3 ? 100 : (checkState.nutrition === 2 ? 70 : 35);
+                const voedingScore = Math.round(waterScore * 0.45 + nutritionScore * 0.55);
+
+                // 2. Beweging & Kracht
+                const bewegingScore = Math.min(100, Math.max(15, Math.round((checkState.move / 45) * 100)));
+
+                // 3. Slaap & Herstel
+                let sleepHourScore = 100;
+                if (checkState.sleep < 7) sleepHourScore = Math.max(25, 100 - (7 - checkState.sleep) * 25);
+                else if (checkState.sleep > 9) sleepHourScore = 88;
+                const qualityScore = checkState.sleepQuality === 3 ? 100 : (checkState.sleepQuality === 2 ? 70 : 35);
+                const slaapScore = Math.round(sleepHourScore * 0.55 + qualityScore * 0.45);
+
+                // 4. Mentale Veerkracht
+                const stressBase = checkState.stress === 3 ? 100 : (checkState.stress === 2 ? 68 : 32);
+                const mentaalScore = Math.round(stressBase * 0.8 + qualityScore * 0.2);
+
+                // Totaalscore
+                const totalScore = Math.round((voedingScore + bewegingScore + slaapScore + mentaalScore) / 4);
+
+                // Circulaire voortgang
+                const circumference = 263.89;
+                const offset = circumference - (totalScore / 100) * circumference;
+                const ring = document.getElementById('vitality-ring');
+                ring.style.strokeDashoffset = offset;
+                ring.style.stroke = totalScore >= 75 ? '#1B4332' : (totalScore >= 50 ? '#40916C' : '#E07A5F');
+
+                document.getElementById('vitality-score-num').textContent = totalScore;
+
+                // Deelbalken
+                document.getElementById('sub-voeding-txt').textContent = `${voedingScore}%`;
+                document.getElementById('sub-voeding-bar').style.width = `${voedingScore}%`;
+                document.getElementById('sub-beweging-txt').textContent = `${bewegingScore}%`;
+                document.getElementById('sub-beweging-bar').style.width = `${bewegingScore}%`;
+                document.getElementById('sub-slaap-txt').textContent = `${slaapScore}%`;
+                document.getElementById('sub-slaap-bar').style.width = `${slaapScore}%`;
+                document.getElementById('sub-mentaal-txt').textContent = `${mentaalScore}%`;
+                document.getElementById('sub-mentaal-bar').style.width = `${mentaalScore}%`;
+
+                // Status & Advies
+                const badge = document.getElementById('score-badge');
+                const summary = document.getElementById('vitality-summary');
+
+                if (totalScore >= 80) {
+                    badge.textContent = 'Sterk in balans';
+                    badge.className = 'px-3 py-1 rounded-full bg-forest-900 text-cream-50 text-xs font-semibold';
+                    summary.textContent = 'Uitstekend: jouw dagelijkse gewoontes ondersteunen zowel fysieke energie als mentaal herstel.';
+                } else if (totalScore >= 55) {
+                    badge.textContent = 'Goede basis';
+                    badge.className = 'px-3 py-1 rounded-full bg-sage-600 text-white text-xs font-semibold';
+                    summary.textContent = 'Je hebt al een mooie basis staan. Met 1 of 2 kleine aanpassingen win je merkbaar meer energie.';
+                } else {
+                    badge.textContent = 'Ruimte voor herstel';
+                    badge.className = 'px-3 py-1 rounded-full bg-terracotta-500 text-white text-xs font-semibold';
+                    summary.textContent = 'Je lichaam vraagt om extra aandacht en herstel. Begin vandaag met één haalbare stap.';
+                }
+
+                const actions = [];
+                if (checkState.nutrition === 1) {
+                    actions.push('• Voeding: Voeg bij je lunch en diner standaard een extra portie groente of fruit toe.');
+                }
+                if (checkState.water < 1.75) {
+                    actions.push('• Hydratatie: Zet een karaf of fles water op je bureau zodat je ongemerkt richting 2 liter drinkt.');
+                }
+                if (checkState.move < 30) {
+                    actions.push('• Beweging: Plan twee korte wandelingen van 15 minuten (bijv. tijdens de lunch en na het eten).');
+                }
+                if (checkState.sleep < 7) {
+                    actions.push('• Slaapduur: Vervroeg je bedtijd deze week met 30 minuten om richting 7,5 uur slaap te komen.');
+                }
+                if (checkState.sleepQuality === 1) {
+                    actions.push('• Slaapkwaliteit: Bouw een vast schermvrij avondritueel van 30 minuten in voor het slapen.');
+                }
+                if (checkState.stress === 1) {
+                    actions.push('• Ontspanning: Neem tweemaal per dag 3 minuten voor rustige ademhaling zonder scherm.');
+                }
+
+                if (actions.length === 0) {
+                    actions.push('• Koester je ritme: Je basis staat stevig. Blijf consistent zonder jezelf onder druk te zetten.');
+                    actions.push('• Verdieping: Voeg 2x per week lichte krachttraining toe voor duurzaam behoud van spierkracht.');
+                }
+
+                document.getElementById('action-plan-list').innerHTML = actions.slice(0, 3).map(a => `<li>${a}</li>`).join('');
+            }
+
+            calculateVitality();
+
+            // --- 3. CALORIE- & LEEFSTIJLBALANS (MIFFLIN-ST JEOR + LOCALSTORAGE) ---
+            const STORAGE_KEY_PROFILE = 'vitaal_helder_cal_profile_v1';
+            const STORAGE_KEY_MEALS = 'vitaal_helder_cal_meals_v1';
+
+            const defaultCalProfile = {
+                gender: 'vrouw',
+                age: 34,
+                weight: 72,
+                height: 174,
+                activity: 1.375,
+                goal: 'maintain'
+            };
+
+            let calProfile = { ...defaultCalProfile };
+            let loggedMeals = [];
+
             try {
-                const previewBox = document.getElementById('color-preview-box');
-                const nameDisplay = document.getElementById('color-name-display');
-                const hexDisplay = document.getElementById('color-hex-display');
-
-                previewBox.className = `relative overflow-hidden rounded-3xl p-8 sm:p-12 bg-gradient-to-r ${gradientClasses} text-white transition-all duration-500 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-6`;
-                nameDisplay.textContent = name;
-                hexDisplay.textContent = coatingSpec;
-
-                showToast(`Clubcoating geselecteerd: ${name} (${coatingSpec})`);
-            } catch (error) {
-                console.error('Fout bij selecteren van clubkleur:', error);
+                const savedProfile = localStorage.getItem(STORAGE_KEY_PROFILE);
+                if (savedProfile) {
+                    calProfile = { ...defaultCalProfile, ...JSON.parse(savedProfile) };
+                }
+                const savedMeals = localStorage.getItem(STORAGE_KEY_MEALS);
+                if (savedMeals) {
+                    const parsed = JSON.parse(savedMeals);
+                    if (Array.isArray(parsed)) loggedMeals = parsed;
+                }
+            } catch (err) {
+                // Negeer opslagfouten in strikte privacy-modus
             }
-        }
 
-        // Nieuwsbrief zonder alert()
-        function handleNewsletter(event) {
-            event.preventDefault();
-            const emailInput = document.getElementById('newsletter-email');
-            if (emailInput && emailInput.value.trim() !== '') {
-                showToast(`Welkom bij het Kwaschny Voetbalteam, ${emailInput.value}!`);
-                emailInput.value = '';
+            function saveCalorieState() {
+                try {
+                    localStorage.setItem(STORAGE_KEY_PROFILE, JSON.stringify(calProfile));
+                    localStorage.setItem(STORAGE_KEY_MEALS, JSON.stringify(loggedMeals));
+                } catch (err) {
+                    // Negeer opslagfouten
+                }
             }
-        }
 
-        // Elegante pil-melding rechtsonder
-        function showToast(message) {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            toast.className = 'bg-neutral-900 text-white px-5 py-3 rounded-full shadow-xl font-medium text-sm flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0 pointer-events-auto';
-            toast.innerHTML = `
-                <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-                <span>${message}</span>
-            `;
-            container.appendChild(toast);
+            // 8 veelvoorkomende Nederlandse snelkeuzes (zonder plaatjes)
+            const quickMeals = [
+                { name: 'Havermout met fruit', moment: 'Ontbijt', kcal: 360, quality: 'basis' },
+                { name: 'Volkoren brood met kaas', moment: 'Lunch', kcal: 310, quality: 'basis' },
+                { name: 'Griekse yoghurt met noten', moment: 'Ontbijt', kcal: 280, quality: 'basis' },
+                { name: 'Salade met kip & avocado', moment: 'Lunch', kcal: 490, quality: 'basis' },
+                { name: 'Appel & handje amandelen', moment: 'Tussendoor', kcal: 195, quality: 'basis' },
+                { name: 'Warme maaltijd groente/aardappelen/vis', moment: 'Diner', kcal: 620, quality: 'basis' },
+                { name: 'Koffie/thee zonder suiker', moment: 'Tussendoor', kcal: 5, quality: 'basis' },
+                { name: 'Handje chips of koekje', moment: 'Tussendoor', kcal: 165, quality: 'extra' }
+            ];
 
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-2', 'opacity-0');
+            const quickMealsContainer = document.getElementById('quick-meals-container');
+            quickMealsContainer.innerHTML = quickMeals.map((qm, idx) => `
+                <button type="button" data-qm-idx="${idx}" class="quick-meal-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sage-50 hover:bg-sage-100 border border-sage-200 text-xs text-forest-900 transition-colors">
+                    <span class="font-medium">+ ${qm.name}</span>
+                    <span class="text-ink-700">(${qm.kcal} kcal)</span>
+                </button>
+            `).join('');
+
+            quickMealsContainer.addEventListener('click', (e) => {
+                const btn = e.target.closest('.quick-meal-btn');
+                if (!btn) return;
+                const item = quickMeals[parseInt(btn.dataset.qmIdx, 10)];
+                if (item) {
+                    addMealItem(item.name, item.moment, item.kcal, item.quality);
+                }
             });
 
-            setTimeout(() => {
-                toast.classList.add('translate-y-2', 'opacity-0');
-                setTimeout(() => toast.remove(), 300);
-            }, 3200);
-        }
+            const calAgeInput = document.getElementById('cal-age');
+            const calWeightInput = document.getElementById('cal-weight');
+            const calHeightInput = document.getElementById('cal-height');
+            const calActivitySelect = document.getElementById('cal-activity');
+            const genderBtns = document.querySelectorAll('.cal-gender-btn');
+            const goalBtns = document.querySelectorAll('.cal-goal-btn');
+
+            function syncProfileInputsUI() {
+                calAgeInput.value = calProfile.age;
+                calWeightInput.value = calProfile.weight;
+                calHeightInput.value = calProfile.height;
+                calActivitySelect.value = String(calProfile.activity);
+
+                genderBtns.forEach(btn => {
+                    const isActive = btn.dataset.val === calProfile.gender;
+                    btn.classList.toggle('active', isActive);
+                    btn.classList.toggle('border-2', isActive);
+                    btn.classList.toggle('border-forest-900', isActive);
+                    btn.classList.toggle('bg-sage-100', isActive);
+                    btn.classList.toggle('font-semibold', isActive);
+                    btn.classList.toggle('text-forest-900', isActive);
+                    btn.classList.toggle('border', !isActive);
+                    btn.classList.toggle('border-cream-200', !isActive);
+                    btn.classList.toggle('bg-cream-50', !isActive);
+                    btn.classList.toggle('font-medium', !isActive);
+                    btn.classList.toggle('text-ink-800', !isActive);
+                });
+
+                goalBtns.forEach(btn => {
+                    const isActive = btn.dataset.goal === calProfile.goal;
+                    btn.classList.toggle('active', isActive);
+                    btn.classList.toggle('border-2', isActive);
+                    btn.classList.toggle('border-forest-900', isActive);
+                    btn.classList.toggle('bg-sage-100', isActive);
+                    btn.classList.toggle('border', !isActive);
+                    btn.classList.toggle('border-cream-200', !isActive);
+                    btn.classList.toggle('bg-cream-50', !isActive);
+                });
+            }
+
+            genderBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    calProfile.gender = btn.dataset.val;
+                    syncProfileInputsUI();
+                    saveCalorieState();
+                    updateCalorieTracker();
+                });
+            });
+
+            goalBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    calProfile.goal = btn.dataset.goal;
+                    syncProfileInputsUI();
+                    saveCalorieState();
+                    updateCalorieTracker();
+                });
+            });
+
+            [calAgeInput, calWeightInput, calHeightInput].forEach(input => {
+                input.addEventListener('input', () => {
+                    calProfile.age = Math.min(100, Math.max(16, parseFloat(calAgeInput.value) || 30));
+                    calProfile.weight = Math.min(220, Math.max(40, parseFloat(calWeightInput.value) || 70));
+                    calProfile.height = Math.min(225, Math.max(135, parseFloat(calHeightInput.value) || 175));
+                    saveCalorieState();
+                    updateCalorieTracker();
+                });
+            });
+
+            calActivitySelect.addEventListener('change', () => {
+                calProfile.activity = parseFloat(calActivitySelect.value) || 1.375;
+                saveCalorieState();
+                updateCalorieTracker();
+            });
+
+            function addMealItem(name, moment, kcal, quality = 'basis') {
+                loggedMeals.push({
+                    id: Date.now() + Math.random().toString(16).slice(2),
+                    name: name.trim(),
+                    moment,
+                    kcal: Math.round(kcal),
+                    quality
+                });
+                saveCalorieState();
+                updateCalorieTracker();
+            }
+
+            document.getElementById('custom-meal-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const nameEl = document.getElementById('meal-name');
+                const momentEl = document.getElementById('meal-moment');
+                const kcalEl = document.getElementById('meal-kcal');
+                const qualityEl = document.querySelector('input[name="meal-quality"]:checked');
+
+                const name = nameEl.value.trim();
+                const kcal = parseInt(kcalEl.value, 10);
+                if (!name || isNaN(kcal) || kcal <= 0) return;
+
+                addMealItem(name, momentEl.value, kcal, qualityEl ? qualityEl.value : 'basis');
+                nameEl.value = '';
+                kcalEl.value = '';
+            });
+
+            document.getElementById('cal-reset-day-btn').addEventListener('click', () => {
+                loggedMeals = [];
+                saveCalorieState();
+                updateCalorieTracker();
+            });
+
+            function calculateCalorieNeeds() {
+                // Mifflin-St Jeor formule
+                const s = calProfile.gender === 'man' ? 5 : -161;
+                const bmr = (10 * calProfile.weight) + (6.25 * calProfile.height) - (5 * calProfile.age) + s;
+                const tdee = Math.round(bmr * calProfile.activity);
+
+                let target = tdee;
+                if (calProfile.goal === 'lose') {
+                    const minSafe = calProfile.gender === 'man' ? 1500 : 1200;
+                    target = Math.max(minSafe, tdee - 350);
+                } else if (calProfile.goal === 'gain') {
+                    target = tdee + 300;
+                }
+
+                return {
+                    bmr: Math.round(bmr),
+                    tdee,
+                    target,
+                    minBand: target - 150,
+                    maxBand: target + 150
+                };
+            }
+
+            function updateCalorieTracker() {
+                const needs = calculateCalorieNeeds();
+                const consumed = loggedMeals.reduce((sum, item) => sum + item.kcal, 0);
+                const basisKcal = loggedMeals.filter(m => m.quality === 'basis').reduce((sum, m) => sum + m.kcal, 0);
+                const extraKcal = loggedMeals.filter(m => m.quality === 'extra').reduce((sum, m) => sum + m.kcal, 0);
+                const remaining = needs.target - consumed;
+
+                document.getElementById('cal-consumed-num').textContent = consumed;
+                document.getElementById('cal-target-num').textContent = needs.target;
+                document.getElementById('cal-range-text').textContent = `${needs.minBand} – ${needs.maxBand} kcal`;
+
+                const remainingEl = document.getElementById('cal-remaining-text');
+                if (remaining >= 0) {
+                    remainingEl.textContent = `${remaining} kcal over`;
+                    remainingEl.className = 'text-xs font-semibold text-sage-600';
+                } else {
+                    remainingEl.textContent = `${Math.abs(remaining)} kcal boven doel`;
+                    remainingEl.className = 'text-xs font-semibold text-terracotta-600';
+                }
+
+                // Macro-richtlijnen
+                const proteinGrams = Math.round(calProfile.weight * 1.6);
+                const fatGrams = Math.round((needs.target * 0.30) / 9);
+                const remainingMacroKcal = Math.max(200, needs.target - (proteinGrams * 4) - (fatGrams * 9));
+                const carbGrams = Math.round(remainingMacroKcal / 4);
+
+                document.getElementById('macro-protein').textContent = `${proteinGrams} g`;
+                document.getElementById('macro-carbs').textContent = `${carbGrams} g`;
+                document.getElementById('macro-fats').textContent = `${fatGrams} g`;
+
+                // Voortgangsbalk
+                const maxScale = Math.round(needs.target * 1.25);
+                const barPct = Math.min(100, Math.round((consumed / maxScale) * 100));
+                const targetPct = Math.round((consumed / needs.target) * 100);
+
+                const progressBar = document.getElementById('cal-progress-bar');
+                progressBar.style.width = `${barPct}%`;
+                document.getElementById('cal-pct-label').textContent = `${targetPct}% van dagdoel`;
+                document.getElementById('cal-max-scale-label').textContent = `${maxScale} kcal`;
+
+                // Verdeling Voedzame basis vs. Extra
+                const basisPct = consumed > 0 ? Math.round((basisKcal / consumed) * 100) : 0;
+                const extraPct = consumed > 0 ? Math.max(0, 100 - basisPct) : 0;
+
+                document.getElementById('basis-kcal-txt').textContent = `${basisKcal} kcal`;
+                document.getElementById('basis-pct-txt').textContent = `${basisPct}%`;
+                document.getElementById('extra-kcal-txt').textContent = `${extraKcal} kcal`;
+                document.getElementById('extra-pct-txt').textContent = `${extraPct}%`;
+                document.getElementById('basis-split-bar').style.width = `${basisPct}%`;
+                document.getElementById('extra-split-bar').style.width = `${extraPct}%`;
+
+                document.getElementById('basis-ratio-label').textContent = consumed > 0
+                    ? `Verdeling basis vs. extra: ${basisPct}% / ${extraPct}%`
+                    : 'Verdeling basis vs. extra: —';
+
+                // Gelogde maaltijden lijst
+                const listEl = document.getElementById('logged-meals-list');
+                document.getElementById('logged-meals-count').textContent = loggedMeals.length;
+
+                if (loggedMeals.length === 0) {
+                    listEl.innerHTML = `
+                        <div class="p-5 rounded-2xl border border-dashed border-cream-200 text-center text-xs text-ink-700">
+                            Nog geen maaltijden gelogd vandaag. Kies een snelle keuze hierboven of voer zelf iets in.
+                        </div>
+                    `;
+                } else {
+                    listEl.innerHTML = loggedMeals.map(meal => `
+                        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-cream-50 border border-cream-200">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 mb-0.5">
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+                                        meal.moment === 'Ontbijt' ? 'bg-sage-100 text-forest-900' :
+                                        meal.moment === 'Lunch' ? 'bg-forest-900 text-cream-50' :
+                                        meal.moment === 'Diner' ? 'bg-sage-200 text-forest-950' :
+                                        'bg-terracotta-100 text-terracotta-600'
+                                    }">${meal.moment}</span>
+                                    <span class="text-[10px] font-medium ${meal.quality === 'basis' ? 'text-sage-600' : 'text-terracotta-600'}">
+                                        ${meal.quality === 'basis' ? '• Voedzame basis' : '• Extra'}
+                                    </span>
+                                </div>
+                                <div class="text-xs sm:text-sm font-medium text-ink-900 truncate">${meal.name}</div>
+                            </div>
+                            <div class="flex items-center gap-2.5 shrink-0">
+                                <span class="font-bold text-xs sm:text-sm text-forest-900">${meal.kcal} kcal</span>
+                                <button type="button" data-del-id="${meal.id}" aria-label="Verwijder item" class="del-meal-btn p-1.5 rounded-lg text-ink-700 hover:text-terracotta-600 hover:bg-terracotta-100/70 transition-colors">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+
+                    listEl.querySelectorAll('.del-meal-btn').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            loggedMeals = loggedMeals.filter(m => m.id !== btn.dataset.delId);
+                            saveCalorieState();
+                            updateCalorieTracker();
+                        });
+                    });
+                }
+
+                // Gezondheidsbeoordeling
+                const statusBadge = document.getElementById('cal-status-badge');
+                const verdictBox = document.getElementById('cal-verdict-box');
+                const verdictTitle = document.getElementById('cal-verdict-title');
+                const verdictDesc = document.getElementById('cal-verdict-desc');
+
+                const minHealthyFloor = calProfile.gender === 'man' ? 1500 : 1200;
+                const diffFromTarget = consumed - needs.target;
+
+                if (consumed === 0) {
+                    progressBar.className = 'h-full bg-forest-900 rounded-full transition-all duration-500';
+                    statusBadge.textContent = 'Start met loggen';
+                    statusBadge.className = 'px-3 py-1 rounded-full bg-sage-100 text-forest-900 text-xs font-semibold';
+                    verdictBox.className = 'rounded-2xl p-5 bg-forest-900 text-cream-50 transition-colors duration-300';
+                    verdictTitle.textContent = 'Nog geen maaltijden ingevoerd';
+                    verdictDesc.textContent = 'Voeg je eerste maaltijd of tussendoortje toe. Op basis van jouw persoonlijke leefstijlprofiel beoordelen we direct of je energie-inname gezond in balans is.';
+                } else if (consumed < Math.round(needs.target * 0.75) || consumed < minHealthyFloor) {
+                    progressBar.className = 'h-full bg-terracotta-500 rounded-full transition-all duration-500';
+                    statusBadge.textContent = 'Te lage inname';
+                    statusBadge.className = 'px-3 py-1 rounded-full bg-terracotta-100 text-terracotta-600 text-xs font-semibold';
+                    verdictBox.className = 'rounded-2xl p-5 bg-terracotta-600 text-white transition-colors duration-300';
+                    verdictTitle.textContent = 'Te laag voor jouw dagelijkse behoefte';
+                    verdictDesc.textContent = `Met ${consumed} kcal zit je ruim onder je richtlijn van ${needs.target} kcal. Structureel te weinig eten kan zorgen voor vermoeidheid, concentratieverlies en spierafbraak. Vul je dag aan met een voedzame, eiwit- en vezelrijke maaltijd.`;
+                } else if (consumed >= needs.minBand && consumed <= needs.maxBand) {
+                    progressBar.className = 'h-full bg-forest-900 rounded-full transition-all duration-500';
+                    statusBadge.textContent = 'Gezond in balans';
+                    statusBadge.className = 'px-3 py-1 rounded-full bg-forest-900 text-cream-50 text-xs font-semibold';
+                    verdictBox.className = 'rounded-2xl p-5 bg-forest-900 text-cream-50 transition-colors duration-300';
+                    verdictTitle.textContent = 'Gezond & passend bij jouw leefstijl';
+                    verdictDesc.textContent = `Jouw inname van ${consumed} kcal valt netjes binnen jouw gezonde bandbreedte (${needs.minBand}–${needs.maxBand} kcal). Je geeft je lichaam precies voldoende brandstof voor herstel en focus. (${basisPct}% voedzame basis / ${extraPct}% extra).`;
+                } else if (consumed < needs.minBand) {
+                    progressBar.className = 'h-full bg-sage-600 rounded-full transition-all duration-500';
+                    statusBadge.textContent = 'Nog ruimte over';
+                    statusBadge.className = 'px-3 py-1 rounded-full bg-sage-100 text-forest-900 text-xs font-semibold';
+                    verdictBox.className = 'rounded-2xl p-5 bg-forest-900 text-cream-50 transition-colors duration-300';
+                    verdictTitle.textContent = 'Goed op weg — nog ruimte voor voeding';
+                    verdictDesc.textContent = `Je zit nu op ${consumed} kcal en hebt nog ${needs.target - consumed} kcal ruimte tot je dagdoel. Als je nog een maaltijd of tussendoortje neemt, kom je mooi uit binnen jouw gezonde bandbreedte.`;
+                } else if (diffFromTarget > 150 && diffFromTarget <= 450) {
+                    progressBar.className = 'h-full bg-sage-500 rounded-full transition-all duration-500';
+                    statusBadge.textContent = 'Licht boven doel';
+                    statusBadge.className = 'px-3 py-1 rounded-full bg-sage-200 text-forest-950 text-xs font-semibold';
+                    verdictBox.className = 'rounded-2xl p-5 bg-forest-800 text-cream-50 transition-colors duration-300';
+                    verdictTitle.textContent = `Licht boven doel (+${diffFromTarget} kcal) — past binnen 80/20`;
+                    verdictDesc.textContent = `Je energiebalans draait om het gemiddelde over de hele week, niet om één losse dag. Volgens de 80/20-regel is ruimte voor wat extra's onderdeel van een ontspannen, houdbare leefstijl.`;
+                } else {
+                    progressBar.className = 'h-full bg-terracotta-500 rounded-full transition-all duration-500';
+                    statusBadge.textContent = 'Ruim boven verbranding';
+                    statusBadge.className = 'px-3 py-1 rounded-full bg-terracotta-100 text-terracotta-600 text-xs font-semibold';
+                    verdictBox.className = 'rounded-2xl p-5 bg-terracotta-600 text-white transition-colors duration-300';
+                    verdictTitle.textContent = `Ruim boven je dagelijkse verbranding (+${diffFromTarget} kcal)`;
+                    verdictDesc.textContent = `Bij jouw leefstijlprofiel verbrand je ongeveer ${needs.tdee} kcal per dag. Eén rijkere dag is geen probleem—geen schuldgevoel nodig. Kies morgen weer voor lichte, vezelrijke maaltijden en maak een extra wandeling.`;
+                }
+            }
+
+            syncProfileInputsUI();
+            updateCalorieTracker();
+
+            // --- 4. DAGELIJKSE GEWOONTE-BOUWER (8 GLAZEN + 6 MICRO-GEWOONTES) ---
+            const totalGlasses = 8;
+            let filledGlasses = 0;
+
+            const microHabits = [
+                { id: 'h-morning-water', title: 'Start de ochtend met 1 groot glas water', desc: 'Herstel je vochtbalans direct na het slapen', done: false },
+                { id: 'h-daylight', title: '10 minuten natuurlijk ochtendlicht buiten', desc: 'Zet je biologische klok en slaaphormoon scherp', done: false },
+                { id: 'h-veggies', title: 'Minimaal 400g groente & fruit gegeten', desc: 'Vezels en micronutriënten voor stabiele energie', done: false },
+                { id: 'h-walk', title: '30 minuten matig intensief bewogen', desc: 'Wandelen of fietsen voor hart, bloedsomloop en hoofd', done: false },
+                { id: 'h-breath', title: '5 minuten rustige ademhaling of micropauze', desc: 'Verlaag spanning en geef je zenuwstelsel hersteltijd', done: false },
+                { id: 'h-screen', title: '45 minuten schermvrij voor het slapengaan', desc: 'Ondersteun een diepe en ongestoorde nachtrust', done: false }
+            ];
+
+            const glassesGrid = document.getElementById('water-glasses-grid');
+            const microHabitsList = document.getElementById('micro-habits-list');
+
+            function renderWaterGlasses() {
+                glassesGrid.innerHTML = '';
+                for (let i = 1; i <= totalGlasses; i++) {
+                    const isFilled = i <= filledGlasses;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.setAttribute('aria-label', `Glas water ${i} van 250 ml`);
+                    btn.className = `relative h-16 rounded-2xl border-2 transition-all flex flex-col items-center justify-end overflow-hidden ${
+                        isFilled ? 'border-forest-900 bg-sage-50' : 'border-cream-200 bg-cream-50 hover:border-sage-600'
+                    }`;
+                    btn.innerHTML = `
+                        <div class="water-glass-fill absolute bottom-0 left-0 right-0 bg-sage-500/30" style="height: ${isFilled ? '85%' : '0%'}"></div>
+                        <span class="relative z-10 text-[11px] font-semibold mb-1.5 ${isFilled ? 'text-forest-900' : 'text-ink-700'}">
+                            ${isFilled ? '250ml' : i}
+                        </span>
+                    `;
+                    btn.addEventListener('click', () => {
+                        filledGlasses = (filledGlasses === i) ? i - 1 : i;
+                        updateHabitTracker();
+                    });
+                    glassesGrid.appendChild(btn);
+                }
+                const liters = (filledGlasses * 0.25).toFixed(2).replace('.00', '').replace('.50', '.5');
+                document.getElementById('water-liters-label').textContent = `${filledGlasses} / ${totalGlasses} glazen (${liters}L)`;
+            }
+
+            function renderMicroHabits() {
+                microHabitsList.innerHTML = microHabits.map(habit => `
+                    <button type="button" data-habit-id="${habit.id}" class="habit-item-btn w-full flex items-center justify-between gap-4 p-3.5 rounded-2xl border text-left transition-all ${
+                        habit.done 
+                        ? 'bg-sage-100/75 border-forest-900/35' 
+                        : 'bg-cream-50 hover:bg-sage-50 border-cream-200'
+                    }">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-6 h-6 rounded-lg flex items-center justify-center transition-colors shrink-0 ${
+                                habit.done ? 'bg-forest-900 text-white' : 'border-2 border-sage-600/50 bg-white'
+                            }">
+                                ${habit.done ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                            </div>
+                            <div>
+                                <div class="font-semibold text-xs sm:text-sm ${habit.done ? 'line-through text-forest-900/70' : 'text-forest-900'}">
+                                    ${habit.title}
+                                </div>
+                                <div class="text-[11px] sm:text-xs text-ink-700">${habit.desc}</div>
+                            </div>
+                        </div>
+                        <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full shrink-0 ${
+                            habit.done ? 'bg-forest-900 text-cream-50' : 'bg-white text-ink-700 border border-cream-200'
+                        }">
+                            ${habit.done ? 'Gedaan' : 'Vink af'}
+                        </span>
+                    </button>
+                `).join('');
+
+                document.querySelectorAll('.habit-item-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const target = microHabits.find(h => h.id === btn.dataset.habitId);
+                        if (target) {
+                            target.done = !target.done;
+                            updateHabitTracker();
+                        }
+                    });
+                });
+            }
+
+            function updateHabitTracker() {
+                renderWaterGlasses();
+                renderMicroHabits();
+
+                const waterRatio = filledGlasses / totalGlasses;
+                const habitsDoneCount = microHabits.filter(h => h.done).length;
+                const habitsRatio = habitsDoneCount / microHabits.length;
+                const totalPct = Math.round((waterRatio * 0.4 + habitsRatio * 0.6) * 100);
+
+                document.getElementById('habit-total-pct').textContent = `${totalPct}%`;
+                document.getElementById('habit-total-bar').style.width = `${totalPct}%`;
+
+                const feedbackEl = document.getElementById('habit-feedback');
+                if (totalPct === 0) {
+                    feedbackEl.textContent = 'Begin klein: tik een glas water aan of vink een micro-gewoonte af.';
+                } else if (totalPct < 45) {
+                    feedbackEl.textContent = 'Goed gestart! Elke kleine bouwsteen telt op bij je energie van vandaag.';
+                } else if (totalPct < 85) {
+                    feedbackEl.textContent = 'Mooie voortgang — je bent goed op weg naar een vitale en heldere dag.';
+                } else if (totalPct < 100) {
+                    feedbackEl.textContent = 'Bijna compleet! Nog een laatste stap voor jouw volledige dagritme.';
+                } else {
+                    feedbackEl.textContent = 'Geweldig gedaan! Je hebt vandaag al jouw essentiële gewoontes vervuld.';
+                }
+            }
+
+            document.getElementById('add-water-btn').addEventListener('click', () => {
+                if (filledGlasses < totalGlasses) {
+                    filledGlasses++;
+                    updateHabitTracker();
+                }
+            });
+
+            document.getElementById('reset-habits-btn').addEventListener('click', () => {
+                filledGlasses = 0;
+                microHabits.forEach(h => h.done = false);
+                updateHabitTracker();
+            });
+
+            updateHabitTracker();
+
+            // --- 5. KENNISBANK: MYTHES VS. FEITEN ---
+            const mythsData = [
+                {
+                    topic: 'voeding',
+                    categoryLabel: 'Voeding',
+                    myth: '“Van koolhydraten word je automatisch dik en moe.”',
+                    fact: 'Complexe koolhydraten uit volkoren granen, peulvruchten, groente en fruit zijn juist de voorkeursbrandstof voor je hersenen en spieren. Het zijn vooral snelle, geraffineerde suikers zonder vezels die voor energiedips zorgen.'
+                },
+                {
+                    topic: 'beweging',
+                    categoryLabel: 'Beweging',
+                    myth: '“Je móét elke dag precies 10.000 stappen zetten voor gezondheidswinst.”',
+                    fact: 'Het getal 10.000 komt oorspronkelijk uit een Japanse marketingcampagne uit 1965. Groot bevolkingsonderzoek laat zien dat de grootste gezondheidswinst al optreedt tussen de 6.000 en 8.000 stappen per dag.'
+                },
+                {
+                    topic: 'slaap',
+                    categoryLabel: 'Slaap',
+                    myth: '“Een slaaptekort van doordeweeks haal je in het weekend gewoon weer in.”',
+                    fact: 'Uitslapen verlicht tijdelijk je vermoeidheid, maar herstelt niet volledig de verstoorde aandacht, stofwisseling en biologische klok. Regelmaat in je opstatijd is veel effectiever dan bijslapen.'
+                },
+                {
+                    topic: 'voeding',
+                    categoryLabel: 'Voeding',
+                    myth: '“Koffie droogt je lichaam uit en telt niet mee voor je vochtbalans.”',
+                    fact: 'Cafeïne heeft slechts een heel licht vochtafdrijvend effect bij mensen die zelden koffie drinken. Voor regelmatige koffiedrinkers telt koffie (met mate, 2–4 kopjes) gewoon mee voor de vochtinname.'
+                },
+                {
+                    topic: 'slaap',
+                    categoryLabel: 'Slaap',
+                    myth: '“Een slaapmutsje helpt je om beter en dieper te slapen.”',
+                    fact: 'Alcohol maakt je weliswaar sneller slaperig, maar verstoort de belangrijke REM-slaap en zorgt ervoor dat je in de tweede helft van de nacht lichter en onrustiger slaapt.'
+                },
+                {
+                    topic: 'beweging',
+                    categoryLabel: 'Beweging',
+                    myth: '“Alleen zwaar zweten in de sportschool telt als echte training.”',
+                    fact: 'Wandelen, fietsen, tuinieren en traplopen verlagen het risico op hart- en vaatziekten aanzienlijk. Matig intensieve beweging die je jarenlang volhoudt verslaat elk kortstondig zwaar trainingsregime.'
+                }
+            ];
+
+            const mythsGrid = document.getElementById('myths-grid');
+            const mythFilterBtns = document.querySelectorAll('.myth-filter-btn');
+
+            function renderMyths(topic = 'all') {
+                const items = topic === 'all' ? mythsData : mythsData.filter(m => m.topic === topic);
+                mythsGrid.innerHTML = items.map(item => `
+                    <article class="animate-reveal bg-white rounded-3xl p-6 sm:p-7 border border-cream-200 shadow-xs flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full bg-terracotta-100 text-terracotta-600 text-xs font-semibold">Mythe</span>
+                                <span class="text-xs font-semibold text-sage-600">${item.categoryLabel}</span>
+                            </div>
+                            <h3 class="font-bold text-base sm:text-lg text-ink-900 mb-5 leading-snug">${item.myth}</h3>
+                        </div>
+
+                        <div class="pt-4 border-t border-cream-200">
+                            <div class="flex items-center gap-2 text-xs font-semibold text-forest-900 uppercase tracking-wider mb-1.5">
+                                <span class="w-4 h-4 rounded-full bg-sage-100 text-forest-900 flex items-center justify-center text-[10px] font-bold">✓</span>
+                                <span>Wetenschappelijk Feit</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-ink-700 leading-relaxed">${item.fact}</p>
+                        </div>
+                    </article>
+                `).join('');
+            }
+
+            mythFilterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    mythFilterBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-forest-900', 'text-cream-50');
+                        b.classList.add('bg-white', 'text-forest-900', 'border', 'border-sage-200');
+                    });
+                    btn.classList.add('active', 'bg-forest-900', 'text-cream-50');
+                    btn.classList.remove('bg-white', 'text-forest-900', 'border', 'border-sage-200');
+                    renderMyths(btn.dataset.topic);
+                });
+            });
+
+            renderMyths('all');
+        });
     </script>
 </body>
 </html>

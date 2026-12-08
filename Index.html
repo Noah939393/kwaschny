@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="nl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vitaal &amp; Helder</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#1B4332',
+            sage: '#40916C',
+            mint: '#D8F3DC',
+            cream: '#FAF9F6',
+            sand: '#F2EFE9',
+            terracotta: '#E07A5F',
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-cream text-stone-800 font-sans antialiased">
+
+  <header class="sticky top-0 z-40 bg-cream/95 border-b border-stone-200">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded-full bg-forest text-cream flex items-center justify-center font-serif font-semibold">V</span>
+        <span class="font-serif font-semibold text-lg text-forest">Vitaal &amp; Helder</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600">
+        <a href="#pijlers" class="hover:text-forest">De 4 Pijlers</a>
+        <a href="#gezondheidscheck" class="hover:text-forest">Gezondheidscheck</a>
+        <a href="#calorietracker" class="hover:text-forest">Calorietracker</a>
+        <a href="#dagritme" class="hover:text-forest">Dagritme</a>
+        <a href="#kennisbank" class="hover:text-forest">Mythes &amp; Feiten</a>
+      </nav>
+
+      <button id="menuBtn" type="button" aria-label="Menu" class="md:hidden p-2 rounded-lg text-forest hover:bg-mint/50">
+        ☰
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden border-t border-stone-200 bg-cream px-4 py-3 space-y-2 text-sm">
+      <a href="#pijlers" class="block py-1 text-stone-700 hover:text-forest">De 4 Pijlers</a>
+      <a href="#gezondheidscheck" class="block py-1 text-stone-700 hover:text-forest">Gezondheidscheck</a>
+      <a href="#calorietracker" class="block py-1 text-stone-700 hover:text-forest">Calorietracker</a>
+      <a href="#dagritme" class="block py-1 text-stone-700 hover:text-forest">Dagritme</a>
+      <a href="#kennisbank" class="block py-1 text-stone-700 hover:text-forest">Mythes &amp; Feiten</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="py-12 sm:py-16 border-b border-stone-200">
+      <div class="max-w-5xl mx-auto px-4">
+        <span class="inline-block px-3 py-1 rounded-full bg-mint text-forest text-xs font-semibold uppercase mb-4">
+          Rustige gezondheid
+        </span>
+        <h1 class="font-serif text-3xl sm:text-5xl text-forest font-semibold leading-tight mb-4 max-w-2xl">
+          Kleine stappen, heldere energie en een fijne balans.
+        </h1>
+        <p class="text-stone-600 text-base max-w-2xl mb-6">
+          Bekijk hoe het gaat met je leefstijl, houd je maaltijden bij en sla ze op in je eigen Google Sheet.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#calorietracker" class="px-5 py-2.5 rounded-xl bg-forest text-cream text-sm font-medium hover:bg-sage">
+            Naar de calorietracker
+          </a>
+          <a href="#gezondheidscheck" class="px-5 py-2.5 rounded-xl bg-white border border-stone-300 text-forest text-sm font-medium hover:bg-mint/40">
+            Doe de gezondheidscheck
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="pijlers" class="py-12 border-b border-stone-200">
+      <div class="max-w-5xl mx-auto px-4">
+        <h2 class="font-serif text-2xl sm:text-3xl text-forest font-semibold mb-2">De 4 Gezondheidspijlers</h2>
+        <p class="text-stone-600 text-sm mb-6">Klik op een onderdeel om simpele tips te zien.</p>
+
+        <div class="flex flex-wrap gap-2 mb-5">
+          <button type="button" data-pillar="voeding" class="pillar-tab px-4 py-2 rounded-xl text-sm font-medium bg-forest text-cream">Voeding</button>
+          <button type="button" data-pillar="beweging" class="pillar-tab px-4 py-2 rounded-xl text-sm font-medium bg-white border border-stone-200 text-stone-700">Beweging</button>
+          <button type="button" data-pillar="slaap" class="pillar-tab px-4 py-2 rounded-xl text-sm font-medium bg-white border border-stone-200 text-stone-700">Slaap</button>
+          <button type="button" data-pillar="mentaal" class="pillar-tab px-4 py-2 rounded-xl text-sm font-medium bg-white border border-stone-200 text-stone-700">Mentale rust</button>
+        </div>
+
+        <div id="pillarContent" class="bg-white border border-stone-200 rounded-2xl p-6"></div>
+      </div>
+    </section>
+
+    <section id="gezondheidscheck" class="py-12 border-b border-stone-200 bg-sand/50">
+      <div class="max-w-5xl mx-auto px-4">
+        <h2 class="font-serif text-2xl sm:text-3xl text-forest font-semibold mb-2">Gezondheidscheck</h2>
+        <p class="text-stone-600 text-sm mb-6">Schuif de balkjes naar wat bij jouw dag past.</p>
+
+        <div class="grid lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 bg-white border border-stone-200 rounded-2xl p-6 space-y-4">
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <label for="checkSleep">Slaap per nacht</label>
+                <span id="valSleep" class="font-semibold text-forest">7.5 uur</span>
+              </div>
+              <input id="checkSleep" type="range" min="4" max="10" step="0.5" value="7.5" class="w-full accent-forest" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <label for="checkVeg">Groente en fruit per dag</label>
+                <span id="valVeg" class="font-semibold text-forest">4 porties</span>
+              </div>
+              <input id="checkVeg" type="range" min="0" max="8" step="1" value="4" class="w-full accent-forest" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <label for="checkMove">Bewegen per dag</label>
+                <span id="valMove" class="font-semibold text-forest">35 min</span>
+              </div>
+              <input id="checkMove" type="range" min="0" max="90" step="5" value="35" class="w-full accent-forest" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <label for="checkWater">Glazen water per dag</label>
+                <span id="valWater" class="font-semibold text-forest">6 glazen</span>
+              </div>
+              <input id="checkWater" type="range" min="0" max="10" step="1" value="6" class="w-full accent-forest" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <label for="checkStress">Stress (1 = rustig, 5 = veel stress)</label>
+                <span id="valStress" class="font-semibold text-forest">2 / 5</span>
+              </div>
+              <input id="checkStress" type="range" min="1" max="5" step="1" value="2" class="w-full accent-forest" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <label for="checkScreen">Geen scherm voor het slapen</label>
+                <span id="valScreen" class="font-semibold text-forest">45 min</span>
+              </div>
+              <input id="checkScreen" type="range" min="0" max="90" step="15" value="45" class="w-full accent-forest" />
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-white border border-stone-200 rounded-2xl p-6">
+            <div class="flex items-center gap-4 mb-5">
+              <div class="w-20 h-20 rounded-full bg-mint border-4 border-sage flex flex-col items-center justify-center">
+                <span id="vitalityScore" class="font-serif text-2xl font-semibold text-forest">78</span>
+                <span class="text-xs text-stone-600">/ 100</span>
+              </div>
+              <div>
+                <p class="text-xs font-semibold uppercase text-sage">Je score</p>
+                <h3 id="vitalityTitle" class="font-serif text-xl text-forest font-semibold">Goede basis</h3>
+              </div>
+            </div>
+
+            <div class="space-y-3 text-xs mb-5">
+              <div>
+                <div class="flex justify-between mb-1"><span>Voeding</span><span id="barFoodText" class="font-semibold text-forest">75%</span></div>
+                <div class="h-2 rounded-full bg-stone-100"><div id="barFood" class="h-full bg-sage rounded-full" style="width:75%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>Beweging</span><span id="barMoveText" class="font-semibold text-forest">78%</span></div>
+                <div class="h-2 rounded-full bg-stone-100"><div id="barMove" class="h-full bg-sage rounded-full" style="width:78%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>Slaap</span><span id="barSleepText" class="font-semibold text-forest">80%</span></div>
+                <div class="h-2 rounded-full bg-stone-100"><div id="barSleep" class="h-full bg-sage rounded-full" style="width:80%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>Mentale rust</span><span id="barMindText" class="font-semibold text-forest">80%</span></div>
+                <div class="h-2 rounded-full bg-stone-100"><div id="barMind" class="h-full bg-sage rounded-full" style="width:80%"></div></div>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-mint/45 p-4 text-sm text-stone-700">
+              <p class="text-xs font-semibold text-forest uppercase mb-1">Tip voor vandaag</p>
+              <p id="vitalityAdvice"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calorietracker" class="py-12 border-b border-stone-200">
+      <div class="max-w-5xl mx-auto px-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <h2 class="font-serif text-2xl sm:text-3xl text-forest font-semibold mb-1">Calorietracker &amp; Google Sheets</h2>
+            <p class="text-stone-600 text-sm">Vul een maaltijd en het aantal calorieën in. De gegevens gaan naar je Google Sheet.</p>
+          </div>
+          <span id="sheetsConnectionBadge" class="text-xs px-3 py-1.5 rounded-lg border bg-white"></span>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 bg-white border border-stone-200 rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-serif text-lg font-semibold text-forest">1. Jouw profiel</h3>
+              <button id="resetProfileBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-stone-300 hover:bg-stone-100">
+                Profiel herstellen
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-sm">
+              <div>
+                <label for="profGender" class="block text-xs text-stone-600 mb-1">Geslacht</label>
+                <select id="profGender" class="w-full rounded-xl border border-stone-300 px-3 py-2 bg-cream/50">
+                  <option value="female">Vrouw</option>
+                  <option value="male">Man</option>
+                </select>
+              </div>
+              <div>
+                <label for="profAge" class="block text-xs text-stone-600 mb-1">Leeftijd</label>
+                <input id="profAge" type="number" value="30" class="w-full rounded-xl border border-stone-300 px-3 py-2 bg-cream/50" />
+              </div>
+              <div>
+                <label for="profWeight" class="block text-xs text-stone-600 mb-1">Gewicht (kg)</label>
+                <input id="profWeight" type="number" value="70" class="w-full rounded-xl border border-stone-300 px-3 py-2 bg-cream/50" />
+              </div>
+              <div>
+                <label for="profHeight" class="block text-xs text-stone-600 mb-1">Lengte (cm)</label>
+                <input id="profHeight" type="number" value="175" class="w-full rounded-xl border border-stone-300 px-3 py-2 bg-cream/50" />
+              </div>
+            </div>
+
+            <div class="mt-3 space-y-3 text-sm">
+              <div>
+                <label for="profActivity" class="block text-xs text-stone-600 mb-1">Hoeveel beweeg je?</label>
+                <select id="profActivity" class="w-full rounded-xl border border-stone-300 px-3 py-2 bg-cream/50">
+                  <option value="1.2">Weinig actief</option>
+                  <option value="1.375">Licht actief</option>
+                  <option value="1.55" selected>Gemiddeld actief</option>
+                  <option value="1.725">Erg actief</option>
+                </select>
+              </div>
+              <div>
+                <label for="profGoal" class="block text-xs text-stone-600 mb-1">Doel</label>
+                <select id="profGoal" class="w-full rounded-xl border border-stone-300 px-3 py-2 bg-cream/50">
+                  <option value="-350">Rustig afvallen (-350 kcal)</option>
+                  <option value="0" selected>Op gewicht blijven</option>
+                  <option value="300">Gezond aankomen (+300 kcal)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="profileMessage" class="hidden mt-3 text-xs rounded-xl px-3.5 py-2.5 border"></div>
+
+            <div class="mt-4 rounded-xl bg-mint/45 border border-mint p-4">
+              <div class="flex items-baseline justify-between">
+                <span class="text-xs font-semibold uppercase text-forest">Richtlijn per dag</span>
+                <span id="targetKcalDisplay" class="font-serif text-2xl font-semibold text-forest">2.240 kcal</span>
+              </div>
+              <p id="targetRangeDisplay" class="text-xs text-stone-600 mt-1"></p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-6">
+            <div class="bg-white border border-stone-200 rounded-2xl p-6">
+              <h3 class="font-serif text-lg font-semibold text-forest mb-1">2. Maaltijd toevoegen</h3>
+              <p class="text-xs text-stone-500 mb-3">Gebruik een snelle knop of vul zelf een testmaaltijd in.</p>
+
+              <div id="quickMeals" class="flex flex-wrap gap-2 mb-4"></div>
+
+              <form id="mealForm" novalidate class="grid sm:grid-cols-12 gap-3 pt-3 border-t border-stone-100">
+                <div class="sm:col-span-6">
+                  <label for="mealName" class="block text-xs text-stone-600 mb-1">Naam van de maaltijd *</label>
+                  <input id="mealName" type="text" placeholder="Bijv. Testpasta" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm bg-cream/50" />
+                </div>
+                <div class="sm:col-span-4">
+                  <label for="mealCalories" class="block text-xs text-stone-600 mb-1">Calorieën *</label>
+                  <input id="mealCalories" type="number" placeholder="Bijv. 500" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm bg-cream/50" />
+                </div>
+                <div class="sm:col-span-2 flex items-end">
+                  <button type="submit" class="w-full px-3 py-2 rounded-xl bg-forest text-cream text-sm font-medium hover:bg-sage">
+                    Opslaan
+                  </button>
+                </div>
+              </form>
+
+              <p id="sheetSyncStatus" class="text-xs text-stone-500 mt-2"></p>
+              <div id="mealMessage" role="alert" class="hidden mt-3 text-xs rounded-xl px-3.5 py-2.5 border"></div>
+            </div>
+
+            <div class="bg-white border border-stone-200 rounded-2xl p-6">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-serif text-lg font-semibold text-forest">3. Overzicht van vandaag</h3>
+                <button id="resetDayBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-terracotta/50 text-terracotta hover:bg-terracotta/10">
+                  Dag resetten
+                </button>
+              </div>
+
+              <div class="flex justify-between text-sm mb-1.5">
+                <span>Totaal vandaag: <strong id="totalKcal" class="text-forest">0 kcal</strong></span>
+                <span id="remainingKcal" class="text-xs text-stone-500"></span>
+              </div>
+              <div class="h-3 rounded-full bg-stone-100 overflow-hidden mb-3">
+                <div id="kcalProgressBar" class="h-full bg-sage rounded-full transition-all" style="width: 0%"></div>
+              </div>
+
+              <p id="balanceVerdict" class="rounded-xl bg-sand/70 p-3 text-sm text-stone-700 mb-4"></p>
+              <ul id="mealList" class="divide-y divide-stone-100 text-sm"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dagritme" class="py-12 border-b border-stone-200 bg-sand/50">
+      <div class="max-w-5xl mx-auto px-4">
+        <h2 class="font-serif text-2xl sm:text-3xl text-forest font-semibold mb-6">Dagritme</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-white border border-stone-200 rounded-2xl p-6">
+            <div class="flex justify-between items-center mb-3">
+              <h3 class="font-serif text-lg font-semibold text-forest">Water glazen</h3>
+              <span id="waterCounterLabel" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-mint text-forest">0 / 8</span>
+            </div>
+            <div id="waterGlasses" class="grid grid-cols-4 gap-2"></div>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-6">
+            <div class="flex justify-between items-center mb-3">
+              <h3 class="font-serif text-lg font-semibold text-forest">Kleine gewoontes</h3>
+              <span id="habitProgressLabel" class="text-xs font-semibold text-sage">0%</span>
+            </div>
+            <div id="habitList" class="space-y-2 text-sm"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kennisbank" class="py-12">
+      <div class="max-w-5xl mx-auto px-4">
+        <h2 class="font-serif text-2xl sm:text-3xl text-forest font-semibold mb-4">Mythes en feiten</h2>
+        <div id="mythGrid" class="grid md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-forest text-cream py-8 text-xs">
+    <div class="max-w-5xl mx-auto px-4">
+      <p class="font-semibold mb-1">Vitaal &amp; Helder</p>
+      <p class="text-cream/80">Deze website is voor uitleg en oefening. Gebruik bij het testen alleen verzonnen gegevens.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Vul hier alleen bij lokaal openen van Index.html je /exec-link in.
+    // Binnen Google Apps Script gebruikt de pagina automatisch google.script.run.
+    const GOOGLE_SHEETS_WEBAPP_URL = "https://script.google.com/a/macros/fiorettileerling.nl/s/AKfycbydauLIEev2M5p1FsDX2So7Q4wwQf_XgaiPZP75E-fMWzZ8p16gMg0o7tB-JjQlSnhoow/exec";
+    const runsInsideAppsScript = typeof google !== "undefined" && google.script && google.script.run;
+
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    menuBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+
+    const pillarsData = {
+      voeding: { title: "Voeding", text: "Eet elke dag wat groente en fruit, neem eiwitten bij je maaltijd en drink water." },
+      beweging: { title: "Beweging", text: "Loop elke dag een stukje en sta elk uur even op van je stoel." },
+      slaap: { title: "Slaap", text: "Sta elke dag rond dezelfde tijd op en leg je telefoon voor het slapen weg." },
+      mentaal: { title: "Mentale rust", text: "Neem elke dag een paar minuten rust zonder meldingen." }
+    };
+    const pillarContent = document.getElementById("pillarContent");
+    const pillarTabs = document.querySelectorAll(".pillar-tab");
+    function renderPillar(key) {
+      pillarContent.innerHTML = `<h3 class="font-serif text-xl font-semibold text-forest mb-2">${pillarsData[key].title}</h3><p class="text-sm text-stone-700">${pillarsData[key].text}</p>`;
+      pillarTabs.forEach(btn => {
+        btn.className = btn.dataset.pillar === key
+          ? "pillar-tab px-4 py-2 rounded-xl text-sm font-medium bg-forest text-cream"
+          : "pillar-tab px-4 py-2 rounded-xl text-sm font-medium bg-white border border-stone-200 text-stone-700";
+      });
+    }
+    pillarTabs.forEach(b => b.addEventListener("click", () => renderPillar(b.dataset.pillar)));
+    renderPillar("voeding");
+
+    function updateHealthCheck() {
+      const sleep = parseFloat(document.getElementById("checkSleep").value);
+      const veg = parseInt(document.getElementById("checkVeg").value, 10);
+      const move = parseInt(document.getElementById("checkMove").value, 10);
+      const water = parseInt(document.getElementById("checkWater").value, 10);
+      const stress = parseInt(document.getElementById("checkStress").value, 10);
+      const screen = parseInt(document.getElementById("checkScreen").value, 10);
+
+      document.getElementById("valSleep").textContent = `${sleep} uur`;
+      document.getElementById("valVeg").textContent = `${veg} porties`;
+      document.getElementById("valMove").textContent = `${move} min`;
+      document.getElementById("valWater").textContent = `${water} glazen`;
+      document.getElementById("valStress").textContent = `${stress} / 5`;
+      document.getElementById("valScreen").textContent = `${screen} min`;
+
+      const foodScore = Math.min(100, Math.round(((veg / 5) * 60) + ((water / 8) * 40)));
+      const moveScore = Math.min(100, Math.round((move / 45) * 100));
+      const sleepScore = Math.min(100, Math.round((sleep >= 7 && sleep <= 9 ? 80 : 50) + (screen / 60) * 20));
+      const mindScore = Math.min(100, Math.round(((6 - stress) / 5) * 75 + (screen / 60) * 25));
+      const total = Math.round((foodScore + moveScore + sleepScore + mindScore) / 4);
+
+      document.getElementById("vitalityScore").textContent = total;
+      document.getElementById("vitalityTitle").textContent = total >= 75 ? "Sterke basis" : "Goed op weg";
+      document.getElementById("barFood").style.width = `${foodScore}%`;
+      document.getElementById("barFoodText").textContent = `${foodScore}%`;
+      document.getElementById("barMove").style.width = `${moveScore}%`;
+      document.getElementById("barMoveText").textContent = `${moveScore}%`;
+      document.getElementById("barSleep").style.width = `${sleepScore}%`;
+      document.getElementById("barSleepText").textContent = `${sleepScore}%`;
+      document.getElementById("barMind").style.width = `${mindScore}%`;
+      document.getElementById("barMindText").textContent = `${mindScore}%`;
+
+      const lowest = [
+        { name: "Voeding", score: foodScore, tip: "Neem vandaag een extra stuk fruit of groente." },
+        { name: "Beweging", score: moveScore, tip: "Maak vandaag een korte wandeling van 15 minuten." },
+        { name: "Slaap", score: sleepScore, tip: "Leg je scherm vanavond 30 minuten eerder weg." },
+        { name: "Mentale rust", score: mindScore, tip: "Neem 10 minuten rust zonder je telefoon." }
+      ].sort((a, b) => a.score - b.score)[0];
+
+      document.getElementById("vitalityAdvice").textContent = `Nu krijgt ${lowest.name} de laagste score (${lowest.score}%). ${lowest.tip}`;
+    }
+    ["checkSleep", "checkVeg", "checkMove", "checkWater", "checkStress", "checkScreen"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateHealthCheck);
+    });
+    updateHealthCheck();
+
+    const PROFILE_KEY = "vh_profile_v1";
+    const MEALS_KEY = "vh_meals_v1";
+    const DEFAULT_PROFILE = { gender: "female", age: 30, weight: 70, height: 175, activity: 1.55, goal: 0 };
+
+    let profile = (() => {
+      try { return { ...DEFAULT_PROFILE, ...JSON.parse(localStorage.getItem(PROFILE_KEY)) }; }
+      catch { return { ...DEFAULT_PROFILE }; }
+    })();
+
+    let meals = (() => {
+      try { return JSON.parse(localStorage.getItem(MEALS_KEY)) || []; }
+      catch { return []; }
+    })();
+
+    let targetKcal = 2240;
+
+    function showMsg(el, text, type) {
+      el.textContent = text;
+      el.className = "mt-3 text-xs rounded-xl px-3.5 py-2.5 border " + (
+        type === "error" ? "bg-red-50 text-red-800 border-red-200" :
+        type === "warning" ? "bg-amber-50 text-amber-800 border-amber-200" :
+        "bg-mint/60 text-forest border-sage/30"
+      );
+    }
+
+    function updateBadge() {
+      const badge = document.getElementById("sheetsConnectionBadge");
+      const urlReady = GOOGLE_SHEETS_WEBAPP_URL && !GOOGLE_SHEETS_WEBAPP_URL.includes("PLAK_HIER");
+      if (runsInsideAppsScript || urlReady) {
+        badge.textContent = "Google Sheets: gekoppeld";
+        badge.className = "text-xs px-3 py-1.5 rounded-lg border border-sage/40 bg-mint/60 text-forest font-medium";
+      } else {
+        badge.textContent = "Plak eerst je /exec-link in Index.html";
+        badge.className = "text-xs px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-amber-800 font-medium";
+      }
+    }
+    updateBadge();
+
+    function syncProfileForm() {
+      document.getElementById("profGender").value = profile.gender;
+      document.getElementById("profAge").value = profile.age;
+      document.getElementById("profWeight").value = profile.weight;
+      document.getElementById("profHeight").value = profile.height;
+      document.getElementById("profActivity").value = String(profile.activity);
+      document.getElementById("profGoal").value = String(profile.goal);
+    }
+
+    function calcProfile() {
+      const msgEl = document.getElementById("profileMessage");
+      const gender = document.getElementById("profGender").value;
+      const age = Number(document.getElementById("profAge").value);
+      const weight = Number(document.getElementById("profWeight").value);
+      const height = Number(document.getElementById("profHeight").value);
+      const activity = Number(document.getElementById("profActivity").value) || 1.55;
+      const goal = Number(document.getElementById("profGoal").value) || 0;
+
+      const problems = [];
+      if (isNaN(age) || age < 14 || age > 120) problems.push("Leeftijd moet tussen 14 en 120 liggen.");
+      if (isNaN(weight) || weight < 30 || weight > 300) problems.push("Gewicht moet tussen 30 en 300 kg liggen.");
+      if (isNaN(height) || height < 120 || height > 230) problems.push("Lengte moet tussen 120 en 230 cm liggen.");
+
+      if (problems.length > 0) {
+        showMsg(msgEl, problems.join(" ") + " We gebruiken nu je laatste geldige getallen.", "warning");
+      } else {
+        msgEl.className = "hidden";
+        profile = { gender, age, weight, height, activity, goal };
+        localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+      }
+
+      const bmr = profile.gender === "male"
+        ? (10 * profile.weight) + (6.25 * profile.height) - (5 * profile.age) + 5
+        : (10 * profile.weight) + (6.25 * profile.height) - (5 * profile.age) - 161;
+
+      targetKcal = Math.max(1200, Math.round((bmr * profile.activity) + profile.goal));
+      document.getElementById("targetKcalDisplay").textContent = `${targetKcal.toLocaleString("nl-NL")} kcal`;
+      document.getElementById("targetRangeDisplay").textContent = `Fijne marge: ${(targetKcal - 150).toLocaleString("nl-NL")} – ${(targetKcal + 150).toLocaleString("nl-NL")} kcal`;
+      renderMeals();
+    }
+
+    ["profGender", "profAge", "profWeight", "profHeight", "profActivity", "profGoal"].forEach(id => {
+      document.getElementById(id).addEventListener("input", calcProfile);
+      document.getElementById(id).addEventListener("change", calcProfile);
+    });
+
+    document.getElementById("resetProfileBtn").addEventListener("click", () => {
+      profile = { ...DEFAULT_PROFILE };
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+      syncProfileForm();
+      calcProfile();
+      showMsg(document.getElementById("profileMessage"), "Je profiel staat weer op de beginwaarden.", "success");
+    });
+
+    function sendToSheets(naam, calorieen) {
+      const statusEl = document.getElementById("sheetSyncStatus");
+      statusEl.textContent = "Bezig met sturen naar Google Sheets...";
+
+      if (runsInsideAppsScript) {
+        google.script.run
+          .withSuccessHandler((res) => {
+            statusEl.textContent = res && res.status === "success"
+              ? "Opgeslagen in Google Sheets."
+              : "Melding: " + ((res && res.message) || "klaar");
+          })
+          .withFailureHandler((err) => {
+            statusEl.textContent = "Fout bij opslaan: " + (err && err.message ? err.message : err);
+          })
+          .saveMealToSheet({ naam, calorieen });
+        return;
+      }
+
+      if (!GOOGLE_SHEETS_WEBAPP_URL || GOOGLE_SHEETS_WEBAPP_URL.includes("PLAK_HIER")) {
+        statusEl.textContent = "Nog niet naar Google Sheets gestuurd. Plak eerst je /exec-link in Index.html.";
+        return;
+      }
+
+      fetch(GOOGLE_SHEETS_WEBAPP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ naam, calorieen })
+      })
+        .then(r => r.json())
+        .then(data => {
+          statusEl.textContent = data.status === "success"
+            ? "Opgeslagen in Google Sheets."
+            : "Melding van Google Sheets: " + (data.message || "fout");
+        })
+        .catch(() => {
+          statusEl.textContent = "Verzonden naar Google Sheets. Kijk in je spreadsheet of de regel er staat.";
+        });
+    }
+
+    function addMeal(rawName, rawCal) {
+      const msgEl = document.getElementById("mealMessage");
+      const naam = (rawName || "").trim();
+      const calorieen = Number(rawCal);
+
+      if (!naam) {
+        showMsg(msgEl, "Fout: vul eerst een naam in voor de maaltijd.", "error");
+        return false;
+      }
+      if (!rawCal || isNaN(calorieen) || calorieen <= 0) {
+        showMsg(msgEl, "Fout: vul een aantal calorieën in dat groter is dan 0.", "error");
+        return false;
+      }
+
+      const calRounded = Math.round(calorieen);
+      meals.push({ id: Date.now(), name: naam, calories: calRounded });
+      localStorage.setItem(MEALS_KEY, JSON.stringify(meals));
+      renderMeals();
+
+      if (calRounded > 3000) {
+        showMsg(msgEl, `Let op: ${calRounded} kcal voor één maaltijd is erg veel. De maaltijd is wel toegevoegd.`, "warning");
+      } else {
+        showMsg(msgEl, `"${naam}" (${calRounded} kcal) is toegevoegd.`, "success");
+      }
+
+      sendToSheets(naam, calRounded);
+      return true;
+    }
+
+    const quickOptions = [
+      { name: "Havermout met fruit", calories: 360 },
+      { name: "2 boterhammen met kaas", calories: 340 },
+      { name: "Salade met kip", calories: 450 },
+      { name: "Appel", calories: 95 }
+    ];
+    const quickBox = document.getElementById("quickMeals");
+    quickOptions.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "text-xs px-3 py-1.5 rounded-xl border border-stone-200 bg-cream hover:bg-mint/60";
+      btn.textContent = `${opt.name} (${opt.calories} kcal)`;
+      btn.addEventListener("click", () => addMeal(opt.name, opt.calories));
+      quickBox.appendChild(btn);
+    });
+
+    document.getElementById("mealForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById("mealName");
+      const calInput = document.getElementById("mealCalories");
+      const ok = addMeal(nameInput.value, calInput.value);
+      if (ok) {
+        nameInput.value = "";
+        calInput.value = "";
+      }
+    });
+
+    window.deleteMeal = function (id) {
+      meals = meals.filter(m => m.id !== id);
+      localStorage.setItem(MEALS_KEY, JSON.stringify(meals));
+      renderMeals();
+    };
+
+    document.getElementById("resetDayBtn").addEventListener("click", () => {
+      meals = [];
+      localStorage.setItem(MEALS_KEY, JSON.stringify(meals));
+      renderMeals();
+      showMsg(document.getElementById("mealMessage"), "De dag staat weer op 0 kcal.", "success");
+    });
+
+    function renderMeals() {
+      const total = meals.reduce((sum, m) => sum + m.calories, 0);
+      document.getElementById("totalKcal").textContent = `${total.toLocaleString("nl-NL")} kcal`;
+      const diff = targetKcal - total;
+      document.getElementById("remainingKcal").textContent = diff >= 0
+        ? `Nog ${diff.toLocaleString("nl-NL")} kcal over`
+        : `${Math.abs(diff).toLocaleString("nl-NL")} kcal boven je doel`;
+
+      const pct = Math.min(100, Math.round((total / targetKcal) * 100));
+      const bar = document.getElementById("kcalProgressBar");
+      bar.style.width = `${pct}%`;
+      bar.className = total > targetKcal + 250
+        ? "h-full bg-terracotta rounded-full transition-all"
+        : "h-full bg-sage rounded-full transition-all";
+
+      const verdict = document.getElementById("balanceVerdict");
+      if (total === 0) {
+        verdict.textContent = "Je hebt vandaag nog niets ingevuld.";
+      } else if (total < targetKcal - 400) {
+        verdict.textContent = `Je zit nu nog flink onder je richtlijn (${total} van ${targetKcal} kcal).`;
+      } else if (total <= targetKcal + 150) {
+        verdict.textContent = "Goed in balans: dit past mooi bij je leefstijl.";
+      } else {
+        verdict.textContent = `Je zit vandaag boven je richtlijn (${total} van ${targetKcal} kcal). Morgen is er weer een nieuwe dag.`;
+      }
+
+      const list = document.getElementById("mealList");
+      if (meals.length === 0) {
+        list.innerHTML = `<li class="py-2 text-xs text-stone-400">Nog geen maaltijden toegevoegd.</li>`;
+      } else {
+        list.innerHTML = meals.map(m => `
+          <li class="py-2 flex items-center justify-between">
+            <span>${m.name.replace(/</g, "&lt;")}</span>
+            <div class="flex items-center gap-3">
+              <strong class="text-forest">${m.calories} kcal</strong>
+              <button type="button" onclick="deleteMeal(${m.id})" class="text-xs text-stone-400 hover:text-terracotta">✕</button>
+            </div>
+          </li>
+        `).join("");
+      }
+    }
+
+    syncProfileForm();
+    calcProfile();
+
+    const HABITS_KEY = "vh_habits_v1";
+    const habitTexts = [
+      "Begin de dag met een glas water",
+      "Eet vandaag groente of fruit",
+      "Loop 20 minuten buiten",
+      "Leg je telefoon weg tijdens het eten"
+    ];
+    let habits = (() => {
+      try { return JSON.parse(localStorage.getItem(HABITS_KEY)) || { water: 0, done: [] }; }
+      catch { return { water: 0, done: [] }; }
+    })();
+
+    function renderHabits() {
+      document.getElementById("waterCounterLabel").textContent = `${habits.water} / 8`;
+      const waterBox = document.getElementById("waterGlasses");
+      waterBox.innerHTML = "";
+      for (let i = 1; i <= 8; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = i <= habits.water
+          ? "py-2 rounded-xl bg-sage text-cream text-xs font-semibold"
+          : "py-2 rounded-xl bg-cream border border-stone-200 text-stone-600 text-xs";
+        btn.textContent = `Glas ${i}`;
+        btn.addEventListener("click", () => {
+          habits.water = habits.water === i ? i - 1 : i;
+          localStorage.setItem(HABITS_KEY, JSON.stringify(habits));
+          renderHabits();
+        });
+        waterBox.appendChild(btn);
+      }
+
+      const habitBox = document.getElementById("habitList");
+      habitBox.innerHTML = habitTexts.map((txt, idx) => {
+        const checked = habits.done.includes(idx);
+        return `
+          <label class="flex items-center gap-2.5 p-2 rounded-xl border border-stone-200 cursor-pointer">
+            <input type="checkbox" ${checked ? "checked" : ""} data-i="${idx}" class="h-cb accent-forest" />
+            <span class="${checked ? "line-through text-stone-400" : ""}">${txt}</span>
+          </label>
+        `;
+      }).join("");
+
+      habitBox.querySelectorAll(".h-cb").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const i = Number(cb.dataset.i);
+          if (cb.checked && !habits.done.includes(i)) habits.done.push(i);
+          if (!cb.checked) habits.done = habits.done.filter(x => x !== i);
+          localStorage.setItem(HABITS_KEY, JSON.stringify(habits));
+          renderHabits();
+        });
+      });
+
+      const pct = Math.round((habits.done.length / habitTexts.length) * 100);
+      document.getElementById("habitProgressLabel").textContent = `${pct}%`;
+    }
+    renderHabits();
+
+    const mythList = [
+      { myth: "Na 20.00 uur eten maakt je meteen dikker.", fact: "Het gaat om wat je over de hele dag en week eet, niet om de klok." },
+      { myth: "Alleen zwaar sporten telt als beweging.", fact: "Wandelen en fietsen zijn ook heel goed voor je gezondheid." }
+    ];
+    document.getElementById("mythGrid").innerHTML = mythList.map(item => `
+      <div class="bg-white border border-stone-200 rounded-2xl p-5">
+        <p class="text-xs font-semibold text-terracotta uppercase mb-1">Mythe</p>
+        <h3 class="font-serif text-base font-semibold text-forest mb-2">“${item.myth}”</h3>
+        <p class="text-sm text-stone-600"><strong>Feit:</strong> ${item.fact}</p>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>
